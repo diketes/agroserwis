@@ -1,71 +1,54 @@
-/* Wygenerowane przez narzedzia/aktualizuj-dane.py z https://agroserwisnysa.pl/ (16.12.2026 19:28). Nie edytuj ręcznie – uruchom skrypt ponownie. */
+/* Wygenerowane przez narzedzia/aktualizuj-dane.py z https://agroserwisnysa.pl/ (17.12.2026 17:10). Nie edytuj ręcznie – uruchom skrypt ponownie. */
 window.ASN_DANE = {
- "aktualizacja": "16.12.2026 19:28",
+ "aktualizacja": "17.12.2026 17:10",
  "sklep": "https://agroserwisnysa.pl",
  "produktDnia": {
-  "id": "2008",
-  "nazwa": "Profesjonalna Nagrzewnica Gazowa VENOM 30 kW Mocna Dmuchawa Grzejnik Farelka Cicha Praca",
+  "id": "2026",
+  "nazwa": "AGREGAT PRĄDOTWÓRCZY INWERTEROWY VENOM VN2300iS 2200W 230V MIEDZIANY",
   "marka": "VENOM",
-  "kategoria": "Nagrzewnice gazowe",
-  "cena": "449,00 zł",
-  "cenaRegularna": "899,00 zł",
-  "najnizsza": "899,00 zł",
-  "link": "https://agroserwisnysa.pl/pl/p/-Profesjonalna-Nagrzewnica-Gazowa-VENOM-30-kW-Mocna-Dmuchawa-Grzejnik-Farelka-Cicha-Praca/2008",
+  "kategoria": "Agregaty",
+  "cena": "1 696,77 zł",
+  "cenaRegularna": "3 399,00 zł",
+  "najnizsza": "3 399,00 zł",
+  "link": "https://agroserwisnysa.pl/pl/p/AGREGAT-PRADOTWORCZY-INWERTEROWY-VENOM-VN2300iS-2200W-230V-MIEDZIANY/2026",
   "dostepny": true,
-  "opis": "Nagrzewnica gazowa VENOM VN3000G 30 kW z automatycznym zapłonem, cyfrową regulacją temperatury i wydajnym nadmuchem 650 m³/h. Idealna do ogrzewania odpowiednio wentylowanych warsztatów, hal, magazynów i przestrzeni budowlanych. Szybkie dostarczanie ciepła, wygodna obsługa, zabezpieczenie przed przegrzaniem i niski pobór prądu 80 W.",
+  "opis": "Agregat inwerterowy VENOM VN2300iS zapewnia 2000 W mocy ciągłej i 2200 W mocy maksymalnej. Umożliwia zasilanie laptopa, telewizora, routera, ładowarek i oświetlenia podczas awarii prądu, na działce lub podczas wyjazdu kamperem. Do dyspozycji masz gniazdo 230 V, a technologia inwerterowa odpowiada za elektroniczne przetwarzanie energii. Tryb ECON automatycznie dopasowuje obroty silnika do obciążenia, zmniejszając zużycie paliwa i hałas. Zbiornik 4 l pozwala na około 3,5 godziny pracy przy mocy znamionowej.",
   "zdjecia": [
-   "assets/produkty/18186_500.webp",
-   "assets/produkty/18238_500.webp"
+   "assets/produkty/18520_500.webp",
+   "assets/produkty/18532_500.webp"
   ],
   "rabat": 50,
   "zdjeciaDuze": [
-   "assets/produkty/18186_1000.webp",
-   "assets/produkty/18238_1000.webp"
+   "assets/produkty/18520_1000.webp",
+   "assets/produkty/18532_1000.webp"
   ],
-  "ocena": "4.98",
-  "opinie": "102",
+  "ocena": "4.99",
+  "opinie": "478",
   "kroki": [
    {
-    "tytul": "30 kW",
-    "pod": "mocy grzewczej",
-    "tekst": "Nagrzewnica gazowa VENOM VN3000G o mocy 30 kW (102 360 BTU/h) z automatycznym zapłonem i cyfrową regulacją temperatury."
+    "tytul": "2000 W",
+    "pod": "",
+    "tekst": "Agregat inwerterowy VENOM VN2300iS zapewnia 2000 W mocy ciągłej i 2200 W mocy maksymalnej."
    },
    {
-    "tytul": "650 m³/h",
-    "pod": "przepływu powietrza",
-    "tekst": "Wydajny nadmuch 650 m³/h szybko dostarcza ciepło do odpowiednio wentylowanych warsztatów, hal, magazynów i przestrzeni budowlanych."
+    "tytul": "Umożliwia zasilanie",
+    "pod": "",
+    "tekst": "Umożliwia zasilanie laptopa, telewizora, routera, ładowarek i oświetlenia podczas awarii prądu, na działce lub podczas wyjazdu kamperem."
    },
    {
-    "tytul": "LPG",
-    "pod": "propan-butan",
-    "tekst": "Zasilanie gazem LPG (propan-butan): zużycie 2,18 kg/h przy ciśnieniu zasilania 700 mbar."
+    "tytul": "230 V",
+    "pod": "",
+    "tekst": "Do dyspozycji masz gniazdo 230 V, a technologia inwerterowa odpowiada za elektroniczne przetwarzanie energii."
    },
    {
-    "tytul": "80 W",
-    "pod": "poboru prądu",
-    "tekst": "Niski pobór prądu 80 W, wygodna obsługa i zabezpieczenie przed przegrzaniem (110°C) z przyciskiem RESET."
+    "tytul": "Tryb ECON",
+    "pod": "",
+    "tekst": "Tryb ECON automatycznie dopasowuje obroty silnika do obciążenia, zmniejszając zużycie paliwa i hałas."
    }
   ],
-  "napis": "30 kW"
+  "napis": "2000 W"
  },
  "bestsellery": [
-  {
-   "id": "1516",
-   "nazwa": "Mocna Kosa Spalinowa VENOM VBC 520 Profesjonalna Antywibracyjna 20w1 2xPrzekładnia 3xGłowica 2xTarcza Zestaw Gigant Demon Mocy",
-   "marka": "VENOM",
-   "kategoria": "Kosy spalinowe",
-   "cena": "369,77 zł",
-   "cenaRegularna": "1 299,00 zł",
-   "najnizsza": "1 299,00 zł",
-   "link": "https://agroserwisnysa.pl/pl/p/Mocna-Kosa-Spalinowa-VENOM-VBC-520-Profesjonalna-Antywibracyjna-20w1-2xPrzekladnia-3xGlowica-2xTarcza-Zestaw-Gigant-Demon-Mocy/1516",
-   "dostepny": true,
-   "opis": "PROFESJONALNA KOSA SPALINOWA VENOM 520 Pro w zestawie GIGANT 20w1 z pełnym wyposażeniem i dodatkowo 3x Głowica żyłkowa + 2x Tarcza tnąca + 2x Przekładnia",
-   "zdjecia": [
-    "assets/produkty/15346_500.webp",
-    "assets/produkty/17341_500.webp"
-   ],
-   "rabat": 72
-  },
   {
    "id": "1604",
    "nazwa": "Kosiarka Spalinowa VENOM z silnikiem HONDA 56CM Duża GCV 201cc Napęd 9w1 Mulczowanie Profesjonalna",
@@ -82,6 +65,23 @@ window.ASN_DANE = {
     "assets/produkty/17219_500.webp"
    ],
    "rabat": 43
+  },
+  {
+   "id": "1516",
+   "nazwa": "Mocna Kosa Spalinowa VENOM VBC 520 Profesjonalna Antywibracyjna 20w1 2xPrzekładnia 3xGłowica 2xTarcza Zestaw Gigant Demon Mocy",
+   "marka": "VENOM",
+   "kategoria": "Kosy spalinowe",
+   "cena": "369,77 zł",
+   "cenaRegularna": "1 299,00 zł",
+   "najnizsza": "1 299,00 zł",
+   "link": "https://agroserwisnysa.pl/pl/p/Mocna-Kosa-Spalinowa-VENOM-VBC-520-Profesjonalna-Antywibracyjna-20w1-2xPrzekladnia-3xGlowica-2xTarcza-Zestaw-Gigant-Demon-Mocy/1516",
+   "dostepny": true,
+   "opis": "PROFESJONALNA KOSA SPALINOWA VENOM 520 Pro w zestawie GIGANT 20w1 z pełnym wyposażeniem i dodatkowo 3x Głowica żyłkowa + 2x Tarcza tnąca + 2x Przekładnia",
+   "zdjecia": [
+    "assets/produkty/15346_500.webp",
+    "assets/produkty/17341_500.webp"
+   ],
+   "rabat": 72
   },
   {
    "id": "1720",
@@ -152,23 +152,6 @@ window.ASN_DANE = {
    "rabat": 55
   },
   {
-   "id": "1721",
-   "nazwa": "Potężna Myjka Ciśnieniowa VENOM 1800W pompa aluminiowa Zwijacz na bęben DYSZA TURBO Zestaw 10w1 Pianownica",
-   "marka": "VENOM",
-   "kategoria": "Myjki ciśnieniowe",
-   "cena": "369,77 zł",
-   "cenaRegularna": "799,00 zł",
-   "najnizsza": "799,00 zł",
-   "link": "https://agroserwisnysa.pl/pl/p/Potezna-Myjka-Cisnieniowa-VENOM-1800W-pompa-aluminiowa-Zwijacz-na-beben-DYSZA-TURBO-Zestaw-10w1-Pianownica-/1721",
-   "dostepny": false,
-   "opis": "Profesjonalna Myjka Wysokociśnieniowa VENOM VN 309-1800 Pro PRO w zestawie z Pianownicą",
-   "zdjecia": [
-    "assets/produkty/15207_500.webp",
-    "assets/produkty/15211_500.webp"
-   ],
-   "rabat": 54
-  },
-  {
    "id": "1715",
    "nazwa": "Kosiarka Spalinowa VENOM Silnik 141cc 49 cm Z Napędem Kosz 45L Mniejsze zużycie paliwa Precyzyjna Regulacja",
    "marka": "VENOM",
@@ -184,6 +167,23 @@ window.ASN_DANE = {
     "assets/produkty/17469_500.webp"
    ],
    "rabat": 56
+  },
+  {
+   "id": "2002",
+   "nazwa": "Nagrzewnica Elektryczna VENOM 3kW PTC Ceramiczna Dmuchawa Grzejnik Farelka Cicha Praca Termostat 3000W",
+   "marka": "VENOM",
+   "kategoria": "Nagrzewnice elektryczne",
+   "cena": "119,95 zł",
+   "cenaRegularna": "249,00 zł",
+   "najnizsza": "249,00 zł",
+   "link": "https://agroserwisnysa.pl/pl/p/Nagrzewnica-Elektryczna-VENOM-3kW-PTC-Ceramiczna-Dmuchawa-Grzejnik-Farelka-Cicha-Praca-Termostat-3000W/2002",
+   "dostepny": true,
+   "opis": "Nagrzewnica elektryczna VENOM 3kW z regulacją temperatury i nadmuchem. Idealna do ogrzewania warsztatu, garażu, biura i pomieszczeń użytkowych. Szybkie nagrzewanie, cicha praca, energooszczędna technologia.",
+   "zdjecia": [
+    "assets/produkty/18285_500.webp",
+    "assets/produkty/18082_500.webp"
+   ],
+   "rabat": 52
   }
  ],
  "nowosci": [
