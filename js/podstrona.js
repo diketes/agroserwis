@@ -478,7 +478,13 @@
 
   function initFooter() {
     const upd = $('[data-updated]');
-    if (upd) upd.textContent = 'Ceny i dostępność na żywo ze sklepu agroserwisnysa.pl';
+    // kopia statyczna (GitHub Pages) ma dane z ostatniego eksportu – podajemy jego czas, a nie „na żywo”
+    const stan = window.AgroAPI && window.AgroAPI.statyczne ? window.AgroAPI.stan : '';
+    if (upd) {
+      upd.textContent = window.AgroAPI && window.AgroAPI.statyczne
+        ? 'Ceny i dostępność ze sklepu agroserwisnysa.pl' + (stan ? ' – stan na ' + stan : '')
+        : 'Ceny i dostępność na żywo ze sklepu agroserwisnysa.pl';
+    }
     if (RM || !HAS_GSAP) return;
     const g = $('.foot__giant');
     if (g) {
