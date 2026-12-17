@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+
+# statyczna kopia strony (narzedzia/eksport-statyczny.py) – buduje ją GitHub Actions
+_site/
+
+# serwer w internecie: adres maszyny, klucze, skrypty instalacji – NIE do publicznego repozytorium
+narzedzia/oracle/
+
+# oryginały zdjęć 1500 px (ok. 2,4 MB każdy) – strona używa wersji 500 i 1000 px,
+# aktualizuj-dane.py pobiera oryginał, gdy jest potrzebny
+assets/produkty/*_1500.webp
+
+# zdjęcia zablokowane w narzedzia/sklep.py (BLOKADA_ZDJEC: samochody w tle) – strona ich nie pokazuje
+assets/produkty/15209_*
+assets/produkty/18619_*
+assets/produkty/18694_*
+
+# pliki systemowe
+Thumbs.db
+desktop.ini
+.DS_Store

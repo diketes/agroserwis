@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt – Agroserwis Nysa</title>
+<meta name="description" content="Karta produktu w sklepie Agroserwis Nysa: zdjęcia, cena, parametry i opis.">
+<meta name="theme-color" content="#E9EDF0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/podstrony.css">
+<link rel="expect" href="#pp-thumbs" blocking="render">
+{{START}}
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/przejscia.js" defer></script>
+<script src="js/szukajka.js" defer></script>
+<script src="js/podstrona.js" defer></script>
+<script src="js/produkt.js" defer></script>
+<script src="js/ruch.js" defer></script>
+</head>
+<body class="page-produkt">
+{{SPRITE}}
+{{GORA}}
+<main id="tresc">
+
+  <!-- ============ PRODUKT ============ -->
+  <section class="pp" data-theme="light" aria-labelledby="pp-title">
+    <div class="pp__bg" aria-hidden="true"><span class="pp__ghost" data-pp-ghost></span></div>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Jesteś tutaj" data-crumbs><a href="index.html">Strona główna</a></nav>
+      <div class="pp__grid">
+        <div class="pp__gallery">
+          <div class="pp__stage" data-stage>
+            <button class="pp__frame" type="button" data-frame data-tilt aria-label="Powiększ zdjęcie" data-cursor="Powiększ">
+              <img class="pp__img" data-stage-img alt="" width="1000" height="1000" decoding="async">
+              <i class="pp__glare" aria-hidden="true"></i>
+            </button>
+            <div class="pp__badges" data-badges></div>
+            <span class="pp__count" data-count hidden><b data-count-now>01</b><i>/</i><span data-count-all>01</span></span>
+            <div class="pp__arrows" data-arrows hidden>
+              <button type="button" data-prev aria-label="Poprzednie zdjęcie" data-magnet><svg><use href="#i-arrow-l"/></svg></button>
+              <button type="button" data-next aria-label="Następne zdjęcie" data-magnet><svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <script>
+            /* zdjęcie z klikniętego kafelka od razu na scenie – płynne przejście między stronami */
+            (function () {
+              var img = document.querySelector('[data-stage-img]');
+              try {
+                var k = JSON.parse(sessionStorage.getItem('asn-karta') || 'null');
+                var id = new URLSearchParams(location.search).get('id');
+                if (k && k.id === id && k.img) {
+                  img.src = k.img; img.alt = k.nazwa || '';
+                  document.documentElement.classList.add('ma-karte');
+                }
+              } catch (e) { /* bez podglądu */ }
+              // zdjęcie jeszcze się nie wczytało – bez przelotu (inaczej przeleciałby pusty kwadrat);
+              // po przelocie nazwa znika, żeby nie zderzyła się z kolejnym klikniętym kafelkiem
+              window.addEventListener('pagereveal', function (e) {
+                var h = document.documentElement;
+                if (!e.viewTransition) { h.classList.remove('ma-karte'); return; }
+                window.__asnVT = e.viewTransition;
+                if (!(img.complete && img.naturalWidth)) img.style.viewTransitionName = 'none';
+                e.viewTransition.finished.finally(function () { h.classList.remove('ma-karte'); });
+              });
+            })();
+          </script>
+          <div class="pp__thumbs" id="pp-thumbs" data-thumbs role="tablist" aria-label="Zdjęcia produktu"></div>
+        </div>
+
+        <div class="pp__info" data-info aria-busy="true">
+          <div class="pp__skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARAMETRY ============ -->
+  <section class="pp-specs" data-theme="dark" data-specs data-grow hidden aria-labelledby="specs-title">
+    <div class="pp-specs__glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow eyebrow--lime">Dane techniczne</p>
+          <h2 class="h2" id="specs-title" data-split>Parametry</h2>
+        </div>
+        <p class="lead lead--dark">Przepisane z opisu produktu w sklepie Agroserwis.</p>
+      </div>
+      <dl class="specs" data-specs-list></dl>
+    </div>
+  </section>
+
+  <!-- ============ OPIS ============ -->
+  <section class="pp-desc" id="opis" data-theme="light" data-desc hidden aria-labelledby="desc-title">
+    <div class="wrap pp-desc__grid">
+      <aside class="pp-desc__side" data-desc-side aria-label="Podsumowanie produktu"></aside>
+      <div class="pp-desc__main">
+        <p class="eyebrow">Wszystko o produkcie</p>
+        <h2 class="h2" id="desc-title" data-split>Opis produktu</h2>
+        <div class="opis" data-desc-body></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Z TEJ SAMEJ KATEGORII ============ -->
+  <section class="pp-more" data-theme="light" data-related hidden aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-related-eyebrow>Z tej samej kategorii</p>
+          <h2 class="h2" id="related-title" data-split>Zobacz też</h2>
+        </div>
+        <a class="btn btn--dark" data-related-all href="lista.html" data-magnet>Cała kategoria <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="rail" data-rail data-related-list data-cursor="Przeciągnij"></div>
+    </div>
+  </section>
+
+  <!-- ============ BŁĄD ============ -->
+  <section class="pp-error" data-theme="light" data-error hidden aria-live="polite">
+    <div class="wrap">
+      <p class="eyebrow">Coś poszło nie tak</p>
+      <h1 class="pp-error__title">Ups!</h1>
+      <p class="lead" data-error-text>Nie udało się wczytać produktu.</p>
+      <div class="pp-error__ctas">
+        <button class="btn btn--dark btn--big" type="button" data-retry data-magnet>Spróbuj ponownie</button>
+        <a class="btn btn--glass btn--big" data-error-shop href="https://agroserwisnysa.pl/" target="_blank" rel="noopener" data-magnet>Otwórz w sklepie <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--glass btn--big" href="index.html" data-magnet>Strona główna</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PASEK ZAKUPU (pojawia się po przewinięciu) -->
+<div class="buybar" data-buybar aria-hidden="true"></div>
+
+<!-- POWIĘKSZENIE ZDJĘCIA -->
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie produktu">
+  <div class="lightbox__backdrop" data-lb-close></div>
+  <figure class="lightbox__fig"><img data-lb-img alt=""></figure>
+  <button class="lightbox__btn lightbox__close" type="button" data-lb-close aria-label="Zamknij powiększenie"><svg><use href="#i-close"/></svg></button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lb-prev aria-label="Poprzednie zdjęcie"><svg><use href="#i-arrow-l"/></svg></button>
+  <button class="lightbox__btn lightbox__next" type="button" data-lb-next aria-label="Następne zdjęcie"><svg><use href="#i-arrow"/></svg></button>
+  <span class="lightbox__count" data-lb-count></span>
+</div>
+
+{{DOL}}
+</body>
+</html>

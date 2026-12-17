@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- Wygenerowane przez narzedzia/zbuduj-podstrony.py z narzedzia/szablony/produkt.html i index.html – zmieniaj szablon, nie ten plik. -->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt – Agroserwis Nysa</title>
+<meta name="description" content="Karta produktu w sklepie Agroserwis Nysa: zdjęcia, cena, parametry i opis.">
+<meta name="theme-color" content="#E9EDF0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/podstrony.css">
+<link rel="expect" href="#pp-thumbs" blocking="render">
+<script>
+  /* klasa js; po przejściu z innej strony podglądu bez ekranu ładowania – płynne przejście robi przeglądarka */
+  (function (h) {
+    h.classList.add('js');
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) h.classList.add('z-wewnatrz'); } catch (e) { /* nic */ }
+    setTimeout(function () { h.classList.add('loader-off'); }, 9000);
+  })(document.documentElement);
+</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/przejscia.js" defer></script>
+<script src="js/szukajka.js" defer></script>
+<script src="js/podstrona.js" defer></script>
+<script src="js/produkt.js" defer></script>
+<script src="js/ruch.js" defer></script>
+</head>
+<body class="page-produkt">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.3" fill="currentColor"/><circle cx="17" cy="20.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6a1 1 0 0 1 0 1.4l-1.1 1.1M14.7 6.3 3.4 17.6a2 2 0 0 0 0 2.8l.2.2a2 2 0 0 0 2.8 0L17.7 9.3a4 4 0 0 1-3-3zM14.7 6.3l2.4-2.4a6 6 0 0 1 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z" fill="currentColor"/><path d="m10 15 5.2-3L10 9z" style="fill: var(--yt-play, #fff)"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5v3.6h2.8V22H14v-9.9h2.8l.4-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a7.7 7.7 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z" fill="currentColor"/></symbol>
+</svg>
+<a class="skip" href="#tresc">Przejdź do głównej treści</a>
+
+<!-- EKRAN ŁADOWANIA -->
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__curtain"></div>
+  <div class="loader__inner">
+    <img class="loader__logo" src="assets/logo/agroserwis.png" alt="" width="1367" height="300">
+    <div class="loader__num"><span data-loader-num>0</span><small>%</small></div>
+    <div class="loader__bar"><i data-loader-bar></i></div>
+    <p class="loader__claim">Moc do domu, ogrodu i warsztatu</p>
+  </div>
+</div>
+
+<div class="scrollbar" aria-hidden="true"><i data-progress></i></div>
+
+<!-- PASEK ZAUFANIA -->
+<div class="topbar" aria-label="Zalety sklepu">
+  <div class="topbar__track" data-marquee>
+    <ul class="topbar__list">
+      <li>Darmowa dostawa już od 199 zł</li><li>Wysyłka w 24h</li><li>Autoryzowany sprzedawca</li><li>Bezpieczne płatności</li><li>Infolinia 7 dni w tygodniu 8:00–21:00</li>
+    </ul>
+    <ul class="topbar__list" aria-hidden="true">
+      <li>Darmowa dostawa już od 199 zł</li><li>Wysyłka w 24h</li><li>Autoryzowany sprzedawca</li><li>Bezpieczne płatności</li><li>Infolinia 7 dni w tygodniu 8:00–21:00</li>
+    </ul>
+  </div>
+</div>
+
+<!-- NAGŁÓWEK -->
+<header class="hdr" data-hdr>
+  <a class="hdr__logo" href="index.html" aria-label="Agroserwis Nysa – strona główna">
+    <img src="assets/logo/agroserwis.png" alt="Agroserwis Nysa" width="1367" height="300">
+  </a>
+  <nav class="hdr__nav" aria-label="Sekcje strony">
+    <a href="index.html#kategorie">Kategorie</a>
+    <a href="index.html#produkt-dnia">Produkt dnia</a>
+    <a href="index.html#bestsellery">Bestsellery</a>
+    <a href="index.html#nowosci">Nowości</a>
+    <a href="index.html#marki">Marki</a>
+    <a href="index.html#faq">Pomoc</a>
+  </nav>
+  <div class="hdr__actions">
+    <button class="hdr__icon" type="button" data-search-open aria-label="Szukaj produktów" data-cursor="Szukaj"><svg><use href="#i-search"/></svg></button>
+    <a class="hdr__icon hide-s" href="https://agroserwisnysa.pl/pl/panel/favourites" aria-label="Ulubione"><svg><use href="#i-heart"/></svg></a>
+    <a class="hdr__icon hide-s" href="https://agroserwisnysa.pl/pl/panel" aria-label="Twoje konto"><svg><use href="#i-user"/></svg></a>
+    <a class="hdr__icon" href="https://agroserwisnysa.pl/pl/basket" aria-label="Koszyk"><svg><use href="#i-cart"/></svg></a>
+    <a class="hdr__phone" href="tel:+48880109005" data-magnet>
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="hdr__phone-txt"><small>Infolinia 7 dni · 8:00–21:00</small><b>880 109 005</b></span>
+    </a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+      <span></span><span></span><b class="sr-only">Menu</b>
+    </button>
+  </div>
+</header>
+
+<!-- MENU PEŁNOEKRANOWE -->
+<div class="menu" id="menu" data-menu hidden>
+  <div class="menu__bg"></div>
+  <div class="menu__inner">
+    <nav class="menu__main" aria-label="Menu">
+      <a href="index.html#kategorie" data-menu-link><span>01</span>Kategorie</a>
+      <a href="index.html#produkt-dnia" data-menu-link><span>02</span>Produkt dnia</a>
+      <a href="index.html#bestsellery" data-menu-link><span>03</span>Bestsellery</a>
+      <a href="index.html#nowosci" data-menu-link><span>04</span>Nowości</a>
+      <a href="index.html#marki" data-menu-link><span>05</span>Marki</a>
+      <a href="index.html#faq" data-menu-link><span>06</span>Pomoc</a>
+    </nav>
+    <div class="menu__side">
+      <p class="menu__label">Działy sklepu</p>
+      <a href="lista.html?kat=340">Dom i ogród</a>
+      <a href="lista.html?kat=202">AGD</a>
+      <a href="lista.html?kat=341">Budowa i warsztat</a>
+      <a href="lista.html?kat=262">Części zamienne i akcesoria</a>
+      <a href="lista.html?typ=promocje">Promocje</a>
+      <a class="menu__phone" href="tel:+48880109005"><svg><use href="#i-phone"/></svg> 880 109 005</a>
+      <p class="menu__hours">Infolinia 7 dni w tygodniu, 8:00–21:00</p>
+    </div>
+  </div>
+</div>
+
+<!-- WYSZUKIWARKA -->
+<div class="search" data-search hidden>
+  <form class="search__box" data-search-form role="search">
+    <label class="sr-only" for="szukaj">Szukaj produktów</label>
+    <svg><use href="#i-search"/></svg>
+    <input id="szukaj" name="q" type="search" placeholder="Czego szukasz? np. agregat, kosiarka, myjka" autocomplete="off">
+    <button type="submit" class="btn btn--dark">Szukaj</button>
+    <button type="button" class="search__close" data-search-close aria-label="Zamknij wyszukiwarkę"><svg><use href="#i-close"/></svg></button>
+  </form>
+  <div class="search__results" data-search-results data-lenis-prevent hidden></div>
+  <p class="search__hint">Nazwa, marka albo model · Enter pokazuje wszystkie wyniki</p>
+</div>
+<main id="tresc">
+
+  <!-- ============ PRODUKT ============ -->
+  <section class="pp" data-theme="light" aria-labelledby="pp-title">
+    <div class="pp__bg" aria-hidden="true"><span class="pp__ghost" data-pp-ghost></span></div>
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Jesteś tutaj" data-crumbs><a href="index.html">Strona główna</a></nav>
+      <div class="pp__grid">
+        <div class="pp__gallery">
+          <div class="pp__stage" data-stage>
+            <button class="pp__frame" type="button" data-frame data-tilt aria-label="Powiększ zdjęcie" data-cursor="Powiększ">
+              <img class="pp__img" data-stage-img alt="" width="1000" height="1000" decoding="async">
+              <i class="pp__glare" aria-hidden="true"></i>
+            </button>
+            <div class="pp__badges" data-badges></div>
+            <span class="pp__count" data-count hidden><b data-count-now>01</b><i>/</i><span data-count-all>01</span></span>
+            <div class="pp__arrows" data-arrows hidden>
+              <button type="button" data-prev aria-label="Poprzednie zdjęcie" data-magnet><svg><use href="#i-arrow-l"/></svg></button>
+              <button type="button" data-next aria-label="Następne zdjęcie" data-magnet><svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <script>
+            /* zdjęcie z klikniętego kafelka od razu na scenie – płynne przejście między stronami */
+            (function () {
+              var img = document.querySelector('[data-stage-img]');
+              try {
+                var k = JSON.parse(sessionStorage.getItem('asn-karta') || 'null');
+                var id = new URLSearchParams(location.search).get('id');
+                if (k && k.id === id && k.img) {
+                  img.src = k.img; img.alt = k.nazwa || '';
+                  document.documentElement.classList.add('ma-karte');
+                }
+              } catch (e) { /* bez podglądu */ }
+              // zdjęcie jeszcze się nie wczytało – bez przelotu (inaczej przeleciałby pusty kwadrat);
+              // po przelocie nazwa znika, żeby nie zderzyła się z kolejnym klikniętym kafelkiem
+              window.addEventListener('pagereveal', function (e) {
+                var h = document.documentElement;
+                if (!e.viewTransition) { h.classList.remove('ma-karte'); return; }
+                window.__asnVT = e.viewTransition;
+                if (!(img.complete && img.naturalWidth)) img.style.viewTransitionName = 'none';
+                e.viewTransition.finished.finally(function () { h.classList.remove('ma-karte'); });
+              });
+            })();
+          </script>
+          <div class="pp__thumbs" id="pp-thumbs" data-thumbs role="tablist" aria-label="Zdjęcia produktu"></div>
+        </div>
+
+        <div class="pp__info" data-info aria-busy="true">
+          <div class="pp__skel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARAMETRY ============ -->
+  <section class="pp-specs" data-theme="dark" data-specs data-grow hidden aria-labelledby="specs-title">
+    <div class="pp-specs__glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow eyebrow--lime">Dane techniczne</p>
+          <h2 class="h2" id="specs-title" data-split>Parametry</h2>
+        </div>
+        <p class="lead lead--dark">Przepisane z opisu produktu w sklepie Agroserwis.</p>
+      </div>
+      <dl class="specs" data-specs-list></dl>
+    </div>
+  </section>
+
+  <!-- ============ OPIS ============ -->
+  <section class="pp-desc" id="opis" data-theme="light" data-desc hidden aria-labelledby="desc-title">
+    <div class="wrap pp-desc__grid">
+      <aside class="pp-desc__side" data-desc-side aria-label="Podsumowanie produktu"></aside>
+      <div class="pp-desc__main">
+        <p class="eyebrow">Wszystko o produkcie</p>
+        <h2 class="h2" id="desc-title" data-split>Opis produktu</h2>
+        <div class="opis" data-desc-body></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Z TEJ SAMEJ KATEGORII ============ -->
+  <section class="pp-more" data-theme="light" data-related hidden aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow" data-related-eyebrow>Z tej samej kategorii</p>
+          <h2 class="h2" id="related-title" data-split>Zobacz też</h2>
+        </div>
+        <a class="btn btn--dark" data-related-all href="lista.html" data-magnet>Cała kategoria <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="rail" data-rail data-related-list data-cursor="Przeciągnij"></div>
+    </div>
+  </section>
+
+  <!-- ============ BŁĄD ============ -->
+  <section class="pp-error" data-theme="light" data-error hidden aria-live="polite">
+    <div class="wrap">
+      <p class="eyebrow">Coś poszło nie tak</p>
+      <h1 class="pp-error__title">Ups!</h1>
+      <p class="lead" data-error-text>Nie udało się wczytać produktu.</p>
+      <div class="pp-error__ctas">
+        <button class="btn btn--dark btn--big" type="button" data-retry data-magnet>Spróbuj ponownie</button>
+        <a class="btn btn--glass btn--big" data-error-shop href="https://agroserwisnysa.pl/" target="_blank" rel="noopener" data-magnet>Otwórz w sklepie <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--glass btn--big" href="index.html" data-magnet>Strona główna</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- PASEK ZAKUPU (pojawia się po przewinięciu) -->
+<div class="buybar" data-buybar aria-hidden="true"></div>
+
+<!-- POWIĘKSZENIE ZDJĘCIA -->
+<div class="lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie produktu">
+  <div class="lightbox__backdrop" data-lb-close></div>
+  <figure class="lightbox__fig"><img data-lb-img alt=""></figure>
+  <button class="lightbox__btn lightbox__close" type="button" data-lb-close aria-label="Zamknij powiększenie"><svg><use href="#i-close"/></svg></button>
+  <button class="lightbox__btn lightbox__prev" type="button" data-lb-prev aria-label="Poprzednie zdjęcie"><svg><use href="#i-arrow-l"/></svg></button>
+  <button class="lightbox__btn lightbox__next" type="button" data-lb-next aria-label="Następne zdjęcie"><svg><use href="#i-arrow"/></svg></button>
+  <span class="lightbox__count" data-lb-count></span>
+</div>
+
+<!-- ============ STOPKA ============ -->
+<footer class="foot" data-theme="dark">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a class="foot__logo" href="index.html" aria-label="Agroserwis Nysa – strona główna"><img src="assets/logo/agroserwis.png" alt="Agroserwis Nysa" width="1367" height="300" loading="lazy"></a>
+      <p>Profesjonalny sklep ze sprzętem do domu, ogrodu i warsztatu. Pomagamy dobrać odpowiednie urządzenia, zapewniamy dostęp do części oraz wsparcie po zakupie.</p>
+      <ul class="chips chips--dark"><li>Oryginalne produkty</li><li>Serwis i części</li></ul>
+      <div class="foot__social">
+        <a href="https://www.youtube.com/@AgroSerwisNysa" aria-label="YouTube" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg></a>
+        <a href="https://www.facebook.com/AgroSerwisNysa" aria-label="Facebook" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://www.instagram.com/agroserwisnysa/" aria-label="Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.tiktok.com/@agroserwisnysa" aria-label="TikTok" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg></a>
+      </div>
+    </div>
+    <nav class="foot__col" aria-label="Najważniejsze strony">
+      <h3>Najważniejsze strony</h3>
+      <a href="index.html">Strona główna</a>
+      <a href="https://agroserwisnysa.pl/pl/i/O-firmie/8">O firmie</a>
+      <a href="https://agroserwisnysa.pl/pl/contact">Kontakt</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Bezpieczne-zakupy/16">Bezpieczne zakupy</a>
+      <a href="https://agroserwisnysa.pl/pl/basket">Twój koszyk</a>
+    </nav>
+    <nav class="foot__col" aria-label="Poznaj ofertę">
+      <h3>Poznaj ofertę</h3>
+      <a href="lista.html?q=venom">Produkty VENOM</a>
+      <a href="lista.html?q=TAIA">Marka TAIA</a>
+      <a href="https://www.youtube.com/@AgroSerwisNysa" target="_blank" rel="noopener">Testy i filmy</a>
+      <a href="https://www.facebook.com/AgroSerwisNysa" target="_blank" rel="noopener">Aktualności</a>
+      <a href="https://www.instagram.com/agroserwisnysa/" target="_blank" rel="noopener">Kulisy AgroSerwis</a>
+      <a href="https://www.tiktok.com/@agroserwisnysa" target="_blank" rel="noopener">TikTok AgroSerwis</a>
+    </nav>
+    <nav class="foot__col" aria-label="Ważne dokumenty">
+      <h3>Ważne dokumenty</h3>
+      <a href="https://agroserwisnysa.pl/pl/i/Polityka-prywatnosci/11">Polityka prywatności</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Regulamin-sklepu-internetowego/3">Regulamin sklepu internetowego</a>
+      <a href="https://agroserwisnysa.pl/przedluzona-gwarancja-easyprotect">Przedłużona gwarancja 60 miesięcy</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Promocyjny-pakiet-obslugi-posprzedazowej/5">Promocyjny pakiet obsługi posprzedażowej</a>
+    </nav>
+    <nav class="foot__col" aria-label="Zakupy i obsługa">
+      <h3>Zakupy i obsługa</h3>
+      <a href="https://agroserwisnysa.pl/pl/i/Metody-platnosci/10">Metody płatności</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Czas-i-koszty-dostawy/4">Czas i koszty dostawy</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Zwroty-i-reklamacje/7">Zwroty i reklamacje</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Kontakt-i-dane-firmy/9">Kontakt i dane firmy</a>
+      <a href="https://agroserwisnysa.pl/pl/panel">Ustawienia konta</a>
+    </nav>
+    <div class="foot__contact">
+      <h3>Jesteśmy do Twojej dyspozycji</h3>
+      <a class="foot__phone" href="tel:+48880109005">+48 880 109 005</a>
+      <p>Infolinia 7 dni w tygodniu · 8:00–21:00</p>
+      <a class="btn btn--line" href="https://agroserwisnysa.pl/pl/contact">Napisz do nas <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="foot__giant" aria-hidden="true">AGROSERWIS</div>
+  <div class="wrap foot__bottom">
+    <p>© 2026 AgroSerwis Nysa. Wszelkie prawa zastrzeżone.</p>
+    <p class="foot__updated" data-updated></p>
+    <button class="foot__top" type="button" data-to-top data-magnet>Wróć na górę <svg><use href="#i-arrow"/></svg></button>
+  </div>
+</footer>
+
+<!-- MODAL FILMU -->
+<div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-label="Film YouTube">
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Zamknij film"><svg><use href="#i-close"/></svg></button>
+    <div class="modal__frame" data-modal-frame></div>
+    <a class="modal__alt" data-modal-alt href="https://www.youtube.com/@AgroSerwisNysa" target="_blank" rel="noopener">Nie odtwarza się? Otwórz na YouTube <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<a class="fab" href="tel:+48880109005" aria-label="Zadzwoń: 880 109 005"><svg><use href="#i-phone"/></svg><span>Zadzwoń</span></a>
+</body>
+</html>

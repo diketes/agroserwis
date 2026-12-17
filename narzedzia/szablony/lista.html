@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkty – Agroserwis Nysa</title>
+<meta name="description" content="Produkty sklepu Agroserwis Nysa: kategorie, wyszukiwarka, nowości i promocje.">
+<meta name="theme-color" content="#050D14">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/podstrony.css">
+{{START}}
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/przejscia.js" defer></script>
+<script src="js/szukajka.js" defer></script>
+<script src="js/podstrona.js" defer></script>
+<script src="js/lista.js" defer></script>
+<script src="js/ruch.js" defer></script>
+</head>
+<body class="page-lista">
+{{SPRITE}}
+{{GORA}}
+<main id="tresc">
+
+  <!-- ============ NAGŁÓWEK LISTY ============ -->
+  <section class="pl-hero" data-theme="dark" aria-labelledby="pl-title">
+    <div class="pl-hero__bg" aria-hidden="true">
+      <div class="pl-hero__lamp"></div>
+      <div class="pl-hero__ghost"><span data-pl-ghost></span></div>
+    </div>
+    <div class="wrap pl-hero__grid">
+      <div class="pl-hero__copy">
+        <nav class="crumbs crumbs--dark" aria-label="Jesteś tutaj" data-crumbs><a href="index.html">Strona główna</a></nav>
+        <p class="eyebrow eyebrow--lime" data-pl-eyebrow>Produkty</p>
+        <h1 class="pl-title" id="pl-title" data-pl-title>Produkty</h1>
+        <p class="pl-count" data-pl-countbox><b data-pl-count>0</b> <span data-pl-count-label>produktów</span></p>
+        <form class="pl-search" data-pl-search role="search" hidden>
+          <label class="sr-only" for="pl-q">Szukaj produktów</label>
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="pl-q" name="q" type="search" placeholder="Czego szukasz?" autocomplete="off">
+          <button class="btn btn--lime" type="submit">Szukaj</button>
+        </form>
+        <nav class="pl-chips" data-pl-chips aria-label="Kategorie"></nav>
+      </div>
+      <div class="pl-fan" data-pl-fan aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUKTY ============ -->
+  <section class="pl" data-theme="light" aria-label="Lista produktów">
+    <div class="wrap">
+      <div class="pl-bar" data-pl-bar>
+        <div class="pl-sort" role="group" aria-label="Sortowanie" data-pl-sort>
+          <button type="button" data-sort="polecane" aria-pressed="true">Polecane</button>
+          <button type="button" data-sort="cena-rosnaco" aria-pressed="false">Najtańsze</button>
+          <button type="button" data-sort="cena-malejaco" aria-pressed="false">Najdroższe</button>
+          <button type="button" data-sort="rabat" aria-pressed="false">Największy rabat</button>
+          <button type="button" data-sort="nazwa" aria-pressed="false">A–Z</button>
+        </div>
+        <div class="pl-filters">
+          <button class="pl-toggle" type="button" data-filter="dostepne" aria-pressed="false"><i aria-hidden="true"></i>Tylko dostępne</button>
+          <button class="pl-toggle" type="button" data-filter="promocje" aria-pressed="false"><i aria-hidden="true"></i>Tylko promocje</button>
+        </div>
+        <div class="pl-brands" data-pl-brands hidden></div>
+      </div>
+
+      <p class="sr-only" aria-live="polite" data-pl-status></p>
+      <div class="pl-grid" data-pl-grid></div>
+      <div class="pl-more"><button class="btn btn--dark btn--big" type="button" data-pl-more hidden data-magnet>Pokaż więcej</button></div>
+
+      <div class="pl-empty" data-pl-empty hidden>
+        <p class="pl-empty__big" aria-hidden="true">0</p>
+        <h2 class="h3" data-pl-empty-title>Brak produktów</h2>
+        <p class="lead" data-pl-empty-text>Spróbuj zmienić filtry albo wpisz inną frazę.</p>
+        <div class="pl-empty__ctas" data-pl-empty-ctas></div>
+      </div>
+
+      <div class="pl-error" data-pl-error hidden>
+        <h2 class="h3">Nie udało się wczytać produktów</h2>
+        <p class="lead" data-pl-error-text></p>
+        <div class="pl-empty__ctas">
+          <button class="btn btn--dark btn--big" type="button" data-pl-retry data-magnet>Spróbuj ponownie</button>
+          <a class="btn btn--glass btn--big" data-pl-shop href="https://agroserwisnysa.pl/" target="_blank" rel="noopener" data-magnet>Otwórz w sklepie <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ O KATEGORII ============ -->
+  <section class="pl-about" data-theme="light" data-pl-about hidden aria-labelledby="about-title">
+    <div class="wrap pl-about__wrap">
+      <p class="eyebrow">Poradnik</p>
+      <h2 class="h2" id="about-title" data-split data-pl-about-title>O kategorii</h2>
+      <div class="opis opis--zwiniety" data-pl-about-body></div>
+      <button class="btn btn--glass" type="button" data-pl-about-more hidden>Czytaj dalej <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+</main>
+
+{{DOL}}
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agroserwis Nysa – moc do domu, ogrodu i warsztatu | VENOM i TAIA</title>
+<meta name="description" content="Oficjalny sklep marki VENOM. Kosiarki, pilarki, myjki, agregaty, nagrzewnice i AGD TAIA. Infolinia 880 109 005, 7 dni w tygodniu 8:00–21:00.">
+<meta name="theme-color" content="#E9EDF0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/logo/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  /* klasa js; po przejściu z innej strony podglądu bez ekranu ładowania – płynne przejście robi przeglądarka */
+  (function (h) {
+    h.classList.add('js');
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) h.classList.add('z-wewnatrz'); } catch (e) { /* nic */ }
+    setTimeout(function () { h.classList.add('loader-off'); }, 9000);
+  })(document.documentElement);
+</script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/dane.js" defer></script>
+<script src="js/api.js" defer></script>
+<script src="js/przejscia.js" defer></script>
+<script src="js/szukajka.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/ruch.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.3" fill="currentColor"/><circle cx="17" cy="20.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.8 8 10 4.6-1.2 8-5 8-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6a1 1 0 0 1 0 1.4l-1.1 1.1M14.7 6.3 3.4 17.6a2 2 0 0 0 0 2.8l.2.2a2 2 0 0 0 2.8 0L17.7 9.3a4 4 0 0 1-3-3zM14.7 6.3l2.4-2.4a6 6 0 0 1 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8z" fill="currentColor"/><path d="m10 15 5.2-3L10 9z" style="fill: var(--yt-play, #fff)"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.5v3.6h2.8V22H14v-9.9h2.8l.4-3.6z" fill="currentColor"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a7.7 7.7 0 0 0 4.4 1.4V6.6a4.4 4.4 0 0 1-4.4-4.6z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip" href="#tresc">Przejdź do głównej treści</a>
+
+<!-- EKRAN ŁADOWANIA -->
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__curtain"></div>
+  <div class="loader__inner">
+    <img class="loader__logo" src="assets/logo/agroserwis.png" alt="" width="1367" height="300">
+    <div class="loader__num"><span data-loader-num>0</span><small>%</small></div>
+    <div class="loader__bar"><i data-loader-bar></i></div>
+    <p class="loader__claim">Moc do domu, ogrodu i warsztatu</p>
+  </div>
+</div>
+
+<div class="scrollbar" aria-hidden="true"><i data-progress></i></div>
+
+<!-- PASEK ZAUFANIA -->
+<div class="topbar" aria-label="Zalety sklepu">
+  <div class="topbar__track" data-marquee>
+    <ul class="topbar__list">
+      <li>Darmowa dostawa już od 199 zł</li><li>Wysyłka w 24h</li><li>Autoryzowany sprzedawca</li><li>Bezpieczne płatności</li><li>Infolinia 7 dni w tygodniu 8:00–21:00</li>
+    </ul>
+    <ul class="topbar__list" aria-hidden="true">
+      <li>Darmowa dostawa już od 199 zł</li><li>Wysyłka w 24h</li><li>Autoryzowany sprzedawca</li><li>Bezpieczne płatności</li><li>Infolinia 7 dni w tygodniu 8:00–21:00</li>
+    </ul>
+  </div>
+</div>
+
+<!-- NAGŁÓWEK -->
+<header class="hdr" data-hdr>
+  <a class="hdr__logo" href="#start" aria-label="Agroserwis Nysa – strona główna">
+    <img src="assets/logo/agroserwis.png" alt="Agroserwis Nysa" width="1367" height="300">
+  </a>
+  <nav class="hdr__nav" aria-label="Sekcje strony">
+    <a href="#kategorie">Kategorie</a>
+    <a href="#produkt-dnia">Produkt dnia</a>
+    <a href="#bestsellery">Bestsellery</a>
+    <a href="#nowosci">Nowości</a>
+    <a href="#marki">Marki</a>
+    <a href="#faq">Pomoc</a>
+  </nav>
+  <div class="hdr__actions">
+    <button class="hdr__icon" type="button" data-search-open aria-label="Szukaj produktów" data-cursor="Szukaj"><svg><use href="#i-search"/></svg></button>
+    <a class="hdr__icon hide-s" href="https://agroserwisnysa.pl/pl/panel/favourites" aria-label="Ulubione"><svg><use href="#i-heart"/></svg></a>
+    <a class="hdr__icon hide-s" href="https://agroserwisnysa.pl/pl/panel" aria-label="Twoje konto"><svg><use href="#i-user"/></svg></a>
+    <a class="hdr__icon" href="https://agroserwisnysa.pl/pl/basket" aria-label="Koszyk"><svg><use href="#i-cart"/></svg></a>
+    <a class="hdr__phone" href="tel:+48880109005" data-magnet>
+      <span class="pulse" aria-hidden="true"></span>
+      <span class="hdr__phone-txt"><small>Infolinia 7 dni · 8:00–21:00</small><b>880 109 005</b></span>
+    </a>
+    <button class="hdr__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+      <span></span><span></span><b class="sr-only">Menu</b>
+    </button>
+  </div>
+</header>
+
+<!-- MENU PEŁNOEKRANOWE -->
+<div class="menu" id="menu" data-menu hidden>
+  <div class="menu__bg"></div>
+  <div class="menu__inner">
+    <nav class="menu__main" aria-label="Menu">
+      <a href="#kategorie" data-menu-link><span>01</span>Kategorie</a>
+      <a href="#produkt-dnia" data-menu-link><span>02</span>Produkt dnia</a>
+      <a href="#bestsellery" data-menu-link><span>03</span>Bestsellery</a>
+      <a href="#nowosci" data-menu-link><span>04</span>Nowości</a>
+      <a href="#marki" data-menu-link><span>05</span>Marki</a>
+      <a href="#faq" data-menu-link><span>06</span>Pomoc</a>
+    </nav>
+    <div class="menu__side">
+      <p class="menu__label">Działy sklepu</p>
+      <a href="lista.html?kat=340">Dom i ogród</a>
+      <a href="lista.html?kat=202">AGD</a>
+      <a href="lista.html?kat=341">Budowa i warsztat</a>
+      <a href="lista.html?kat=262">Części zamienne i akcesoria</a>
+      <a href="lista.html?typ=promocje">Promocje</a>
+      <a class="menu__phone" href="tel:+48880109005"><svg><use href="#i-phone"/></svg> 880 109 005</a>
+      <p class="menu__hours">Infolinia 7 dni w tygodniu, 8:00–21:00</p>
+    </div>
+  </div>
+</div>
+
+<!-- WYSZUKIWARKA -->
+<div class="search" data-search hidden>
+  <form class="search__box" data-search-form role="search">
+    <label class="sr-only" for="szukaj">Szukaj produktów</label>
+    <svg><use href="#i-search"/></svg>
+    <input id="szukaj" name="q" type="search" placeholder="Czego szukasz? np. agregat, kosiarka, myjka" autocomplete="off">
+    <button type="submit" class="btn btn--dark">Szukaj</button>
+    <button type="button" class="search__close" data-search-close aria-label="Zamknij wyszukiwarkę"><svg><use href="#i-close"/></svg></button>
+  </form>
+  <div class="search__results" data-search-results data-lenis-prevent hidden></div>
+  <p class="search__hint">Nazwa, marka albo model · Enter pokazuje wszystkie wyniki</p>
+</div>
+
+<main id="tresc">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="start" data-theme="light" aria-labelledby="hero-title">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__lamp"></div>
+      <div class="hero__beam"></div>
+      <div class="hero__floor"></div>
+      <div class="hero__sun"><i></i><i></i></div>
+    </div>
+    <div class="hero__ghost" aria-hidden="true"><span data-ghost>Kosiarki</span></div>
+
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--pill">Oficjalny sklep marki <img class="hero__venom" src="assets/logo/venom-biale.png" alt="VENOM" width="746" height="131"></p>
+      <h1 class="hero__title" id="hero-title" data-split>Moc do domu, ogrodu i&nbsp;warsztatu</h1>
+      <div class="hero__ctas">
+        <a class="btn btn--dark" href="lista.html?q=venom" data-magnet>Zobacz ofertę <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--glass" href="tel:+48880109005" data-magnet><svg><use href="#i-phone"/></svg> Zadzwoń: 880 109 005</a>
+      </div>
+    </div>
+
+    <div class="ring" data-ring tabindex="0" role="region" aria-roledescription="karuzela" aria-label="Najpopularniejsze kategorie – użyj strzałek, aby obracać" data-cursor="Przeciągnij">
+      <div class="ring__stage" data-ring-stage>
+        <a class="ring__item" href="lista.html?kat=126" data-name="Kosiarki" data-accent="#8DC63F"><img src="assets/kategorie/kosiarki.webp" alt="Kosiarki" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=127" data-name="Traktory ogrodowe" data-accent="#F5C400"><img src="assets/kategorie/traktory-ogrodowe.webp" alt="Traktory ogrodowe" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=159" data-name="Kosy" data-accent="#FF7A1A"><img src="assets/kategorie/kosy.webp" alt="Kosy spalinowe" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=157" data-name="Pilarki" data-accent="#FF7A1A"><img src="assets/kategorie/pilarki.webp" alt="Pilarki" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=198" data-name="Grill" data-accent="#4DA3FF"><img src="assets/kategorie/grill.webp" alt="Grille ogrodowe" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=162" data-name="Myjki" data-accent="#F5C400"><img src="assets/kategorie/myjki.webp" alt="Myjki ciśnieniowe" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=107" data-name="Glebogryzarki" data-accent="#FF3B30"><img src="assets/kategorie/glebogryzarki.webp" alt="Glebogryzarki" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=258" data-name="Rozdrabniacze" data-accent="#8DC63F"><img src="assets/kategorie/rozdrabniacze.webp" alt="Rozdrabniacze do gałęzi" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=207" data-name="Roboty planetarne" data-accent="#3FA9FF"><img src="assets/kategorie/robot-planetarny.webp" alt="Roboty planetarne" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=211" data-name="Air Fryer" data-accent="#C9A86A"><img src="assets/kategorie/air-fryer.webp" alt="Frytkownice Air Fryer" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=158" data-name="Odkurzacze" data-accent="#F5C400"><img src="assets/kategorie/odkurzacze.webp" alt="Odkurzacze" width="500" height="500" draggable="false"></a>
+        <a class="ring__item" href="lista.html?kat=223" data-name="Nagrzewnice" data-accent="#FF5A1F"><img src="assets/kategorie/nagrzewnice.webp" alt="Nagrzewnice" width="500" height="500" draggable="false"></a>
+      </div>
+      <div class="pedestal" aria-hidden="true">
+        <div class="pedestal__glow"></div>
+        <div class="pedestal__body"></div>
+        <div class="pedestal__top"></div>
+        <div class="pedestal__line"></div>
+      </div>
+    </div>
+
+    <div class="hero__label">
+      <span class="hero__count"><b data-ring-index>01</b><i>/</i>12</span>
+      <a class="hero__cat" href="lista.html?kat=126" data-ring-link data-magnet>
+        <span class="hero__cat-name"><span data-ring-name>Kosiarki</span></span>
+        <span class="hero__cat-go">Zobacz kategorię <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <div class="hero__arrows">
+        <button type="button" data-ring-prev aria-label="Poprzednia kategoria" data-magnet><svg><use href="#i-arrow-l"/></svg></button>
+        <button type="button" data-ring-next aria-label="Następna kategoria" data-magnet><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true"><span>Przewiń</span><i></i></div>
+  </section>
+
+  <!-- ============ BANERY / OFERTY ============ -->
+  <section class="offers" id="oferty" data-theme="light" aria-labelledby="oferty-title">
+    <div class="wrap sec-head sec-head--row">
+      <div>
+        <p class="eyebrow">Aktualnie w sklepie</p>
+        <h2 class="h2" id="oferty-title" data-split>Oferty sezonu</h2>
+      </div>
+      <p class="lead">Kosiarki, pilarki, infolinia VENOM i raty – wszystko, co teraz dzieje się w Agroserwisie.</p>
+    </div>
+    <div class="slider" data-slider aria-roledescription="karuzela" aria-label="Banery ofertowe">
+      <div class="slider__frame" data-slider-frame data-cursor="Przeciągnij">
+        <a class="slide is-active" data-slide href="lista.html?q=venom">
+          <picture><source media="(max-width: 767px)" srcset="assets/banery/a1-venom-kwadrat.webp" width="1200" height="1200"><img src="assets/banery/a1-venom.webp" alt="Oficjalny sklep marki VENOM – moc do domu, ogrodu i warsztatu" width="2172" height="724" draggable="false"></picture>
+        </a>
+        <a class="slide" data-slide href="lista.html?q=kosiarki">
+          <picture><source media="(max-width: 767px)" srcset="assets/banery/a2-kosiarki-kwadrat.webp" width="2560" height="2560"><img src="assets/banery/a2-kosiarki.webp" alt="Kosiarki spalinowe VENOM – wyprzedaże po sezonie, ceny od 699 zł" width="2172" height="724" loading="lazy" draggable="false"></picture>
+        </a>
+        <a class="slide" data-slide href="lista.html?q=pily%20spalinowe">
+          <picture><source media="(max-width: 767px)" srcset="assets/banery/a3-pilarki-kwadrat.webp" width="2560" height="2560"><img src="assets/banery/a3-pilarki.webp" alt="Pilarki VENOM – w zestawie 2 prowadnice i 4 łańcuchy" width="2172" height="724" loading="lazy" draggable="false"></picture>
+        </a>
+        <a class="slide" data-slide href="tel:+48880109005">
+          <picture><source media="(max-width: 767px)" srcset="assets/banery/a4-infolinia-kwadrat.webp" width="2560" height="2560"><img src="assets/banery/a4-infolinia.webp" alt="Infolinia VENOM – potrzebujesz pomocy? Zadzwoń: 880 109 005, 7 dni w tygodniu 8:00–21:00" width="2172" height="724" loading="lazy" draggable="false"></picture>
+        </a>
+        <div class="slide" data-slide>
+          <picture><source media="(max-width: 767px)" srcset="assets/banery/ca-kosiarka-jezdna-kwadrat.png" width="1200" height="1200"><img src="assets/banery/ca-kosiarka-jezdna.png" alt="Sezon na okazje trwa! Nawet 20 rat RRSO 0% – raty Credit Agricole" width="2172" height="724" loading="lazy" draggable="false"></picture>
+        </div>
+      </div>
+      <div class="slider__ui">
+        <span class="slider__count"><b data-slider-index>01</b> / 05</span>
+        <div class="slider__dots" data-slider-dots>
+          <button type="button" aria-label="Baner 1: VENOM"><i></i></button>
+          <button type="button" aria-label="Baner 2: kosiarki"><i></i></button>
+          <button type="button" aria-label="Baner 3: pilarki"><i></i></button>
+          <button type="button" aria-label="Baner 4: infolinia"><i></i></button>
+          <button type="button" aria-label="Baner 5: raty"><i></i></button>
+        </div>
+        <div class="slider__arrows">
+          <button type="button" data-slider-prev aria-label="Poprzedni baner" data-magnet><svg><use href="#i-arrow-l"/></svg></button>
+          <button type="button" data-slider-next aria-label="Następny baner" data-magnet><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUKT DNIA (jeden ekran: atuty, karta 3D, oferta) ============ -->
+  <section class="deal" id="produkt-dnia" data-theme="orange" data-grow aria-labelledby="deal-title">
+    <div class="deal__bg" aria-hidden="true"></div>
+    <div class="deal__ghost" aria-hidden="true"><span data-deal-ghost>8300 W</span></div>
+
+    <div class="deal__inner">
+      <header class="deal__head">
+        <p class="eyebrow eyebrow--dark">Produkt dnia · <span data-deal-brand>VENOM</span></p>
+        <h2 class="deal__title" id="deal-title"><a data-deal-link href="#produkt-dnia"><span data-deal-name>Produkt dnia</span></a></h2>
+      </header>
+
+      <div class="deal__steps" data-deal-steps></div>
+
+      <div class="deal__stage" data-deal-stage>
+        <div class="deal__float">
+          <div class="deal__card" data-deal-card>
+            <div class="deal__face deal__face--front"><img data-deal-img="0" src="assets/produkty/18419_1000.webp" alt="" width="1000" height="1000"></div>
+            <div class="deal__face deal__face--back"><img data-deal-img="1" src="assets/produkty/18420_1000.webp" alt="" width="1000" height="1000"></div>
+            <div class="deal__glare" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="deal__shadow" aria-hidden="true"></div>
+        <button class="deal__flip" type="button" data-deal-flip aria-pressed="false"><svg><use href="#i-rotate"/></svg><span>Obróć zdjęcie</span></button>
+      </div>
+
+      <div class="deal__offer" data-deal-offer>
+        <p class="deal__offer-tag">Wybrany produkt w wyjątkowej cenie</p>
+        <div class="deal__timer" aria-label="Koniec oferty za">
+          <span class="deal__timer-label">Koniec oferty za</span>
+          <span class="flip" data-flip="h">00</span><i>:</i><span class="flip" data-flip="m">00</span><i>:</i><span class="flip" data-flip="s">00</span>
+        </div>
+        <div class="deal__price">
+          <strong class="deal__now" data-deal-price>0,00 zł</strong>
+          <span class="deal__off" data-deal-off>-0%</span>
+        </div>
+        <p class="deal__was">Cena regularna: <s data-deal-regular>0,00 zł</s></p>
+        <p class="deal__lowest">Najniższa cena z 30 dni przed obniżką: <span data-deal-lowest>0,00 zł</span></p>
+        <a class="btn btn--dark btn--big btn--shine" data-deal-link href="#produkt-dnia" data-magnet>Sprawdź szczegóły produktu <svg><use href="#i-arrow"/></svg></a>
+        <p class="deal__rating" data-deal-rating><span aria-hidden="true">★★★★★</span> <b>4.98/5</b> · 297 opinii klientów</p>
+        <ul class="deal__perks">
+          <li><svg><use href="#i-truck"/></svg><b>Szybka wysyłka</b><span>Realizacja nawet w 24h</span></li>
+          <li><svg><use href="#i-shield"/></svg><b>Bezpieczny zakup</b><span>Gwarancja producenta</span></li>
+          <li><svg><use href="#i-chat"/></svg><b>Fachowe wsparcie</b><span>Pomoc przed i po zakupie</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KATEGORIE ============ -->
+  <section class="cats" id="kategorie" data-theme="light" data-napis-tla="Kategorie" aria-labelledby="kategorie-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow">Najpopularniejsze kategorie</p>
+          <h2 class="h2" id="kategorie-title" data-split>Znajdź sprzęt dla siebie</h2>
+        </div>
+        <p class="lead">Wybierz kategorię i szybko przejdź do produktów, których potrzebujesz.</p>
+      </div>
+      <nav class="depts" aria-label="Działy sklepu" data-reveal>
+        <a href="lista.html?kat=340"><b>Dom i ogród</b><span>Maszyny i sprzęt ogrodowy</span></a>
+        <a href="lista.html?kat=202"><b>AGD</b><span>Wyposażenie domu i kuchni</span></a>
+        <a href="lista.html?kat=341"><b>Budowa i warsztat</b><span>Narzędzia, ogrzewanie i serwis</span></a>
+        <a href="lista.html?kat=262"><b>Części zamienne</b><span>Elementy serwisowe do urządzeń</span></a>
+        <a href="lista.html?kat=267"><b>Akcesoria</b><span>Oleje, osprzęt i wyposażenie</span></a>
+      </nav>
+      <div class="bento" data-bento>
+        <a class="tile tile--xl" href="lista.html?kat=126" style="--accent:#8DC63F" data-tilt data-cursor="Zobacz"><span class="tile__name">Kosiarki</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/kosiarki.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile tile--xl" href="lista.html?kat=127" style="--accent:#F5C400" data-tilt data-cursor="Zobacz"><span class="tile__name">Traktory ogrodowe</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/traktory-ogrodowe.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=159" style="--accent:#FF7A1A" data-tilt data-cursor="Zobacz"><span class="tile__name">Kosy</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/kosy.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=157" style="--accent:#FF7A1A" data-tilt data-cursor="Zobacz"><span class="tile__name">Pilarki</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/pilarki.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=198" style="--accent:#4DA3FF" data-tilt data-cursor="Zobacz"><span class="tile__name">Grill</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/grill.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=162" style="--accent:#F5C400" data-tilt data-cursor="Zobacz"><span class="tile__name">Myjki</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/myjki.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=107" style="--accent:#FF3B30" data-tilt data-cursor="Zobacz"><span class="tile__name">Glebogryzarki</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/glebogryzarki.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=258" style="--accent:#8DC63F" data-tilt data-cursor="Zobacz"><span class="tile__name">Rozdrabniacze</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/rozdrabniacze.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=207" style="--accent:#3FA9FF" data-tilt data-cursor="Zobacz"><span class="tile__name">Roboty planetarne</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/robot-planetarny.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=211" style="--accent:#C9A86A" data-tilt data-cursor="Zobacz"><span class="tile__name">Air Fryer</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/air-fryer.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=158" style="--accent:#F5C400" data-tilt data-cursor="Zobacz"><span class="tile__name">Odkurzacze</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/odkurzacze.webp" alt="" width="500" height="500" loading="lazy"></a>
+        <a class="tile" href="lista.html?kat=223" style="--accent:#FF5A1F" data-tilt data-cursor="Zobacz"><span class="tile__name">Nagrzewnice</span><span class="tile__go"><svg><use href="#i-arrow"/></svg></span><img src="assets/kategorie/nagrzewnice.webp" alt="" width="500" height="500" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BESTSELLERY ============ -->
+  <section class="best" id="bestsellery" data-theme="light" aria-labelledby="best-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--center">
+        <p class="eyebrow">Najczęściej wybierane</p>
+        <h2 class="h2" id="best-title" data-split>Bestsellery Agroserwis</h2>
+        <p class="lead">Sprzęt i wyposażenie, które najczęściej wybierają nasi klienci.</p>
+      </div>
+      <div class="podium" data-podium></div>
+      <div class="best__more">
+        <div class="best__more-head"><b>Popularne teraz</b><span>Ranking aktualizowany przez sklep</span></div>
+        <div class="rail" data-rail data-best-rest data-cursor="Przeciągnij"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DZIAŁY (mozaika banerów) ============ -->
+  <section class="stack" data-theme="dark" data-grow aria-labelledby="dzialy-title">
+    <div class="wrap sec-head sec-head--row">
+      <div>
+        <p class="eyebrow eyebrow--lime">Działy Agroserwis</p>
+        <h2 class="h2" id="dzialy-title" data-split>Pełna moc w&nbsp;każdym dziale</h2>
+      </div>
+      <p class="lead">Glebogryzarki, myjki, świat TAIA, kosiarki i pilarki – prosto z salonu Agroserwis.</p>
+    </div>
+    <div class="stack__grid" data-stack>
+      <a class="stack__card stack__card--wide" href="lista.html?kat=107" data-cursor="Zobacz"><img src="assets/banery/dzial-gleby.png" alt="Moc, która rusza ziemię – glebogryzarki i wiertnice" width="2149" height="732" loading="lazy"><span class="stack__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="stack__card" href="lista.html?kat=162" data-cursor="Zobacz"><img src="assets/banery/dzial-myjki.jpg" alt="Moc pod ciśnieniem. Perfekcyjna czystość – myjki ciśnieniowe" width="2172" height="724" loading="lazy"><span class="stack__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="stack__card" href="lista.html?q=TAIA" data-cursor="Zobacz"><img src="assets/banery/dzial-taia.jpg" alt="TAIA – twój nowy wymiar codzienności: grille, roboty, air fryer, odkurzacze" width="2172" height="724" loading="lazy"><span class="stack__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="stack__card" href="lista.html?kat=127" data-cursor="Zobacz"><img src="assets/banery/dzial-trawa.png" alt="Pełna moc. Perfekcyjne cięcie – kosiarki, traktorki, kosy" width="2048" height="689" loading="lazy"><span class="stack__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+      <a class="stack__card" href="lista.html?kat=157" data-cursor="Zobacz"><img src="assets/banery/dzial-drewno.jpg" alt="Moc do cięcia bez kompromisów – pilarki i rozdrabniacze" width="2172" height="724" loading="lazy"><span class="stack__go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </section>
+
+  <!-- ============ NOWOŚCI (pasek do przewijania na boki) ============ -->
+  <section class="news" id="nowosci" data-theme="light" data-napis-tla="Nowości" aria-labelledby="nowosci-title">
+    <div class="wrap sec-head sec-head--row news__head">
+      <div>
+        <p class="eyebrow">Świeżo w ofercie</p>
+        <h2 class="h2" id="nowosci-title" data-split>Nowości w Agroserwis</h2>
+      </div>
+      <div class="news__side">
+        <p class="lead">Odkryj najnowsze produkty, które właśnie pojawiły się w naszej ofercie.</p>
+        <div class="news__nav">
+          <button class="news__arrow" type="button" data-news-prev aria-label="Poprzednie nowości" disabled><svg><use href="#i-arrow-l"/></svg></button>
+          <button class="news__arrow" type="button" data-news-next aria-label="Następne nowości"><svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="news__scroller" data-news-scroller data-cursor="Przeciągnij">
+      <div class="news__cards" data-news-cards></div>
+      <a class="news__end" href="lista.html?typ=nowosci" data-cursor="Zobacz"><span>Wszystkie nowości</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="wrap news__foot">
+      <div class="news__bar" aria-hidden="true"><i data-news-bar></i></div>
+      <a class="btn btn--dark" href="lista.html?typ=nowosci" data-magnet>Zobacz wszystkie <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ DORADCA ============ -->
+  <section class="advisor" data-theme="lime" data-grow="in" aria-labelledby="doradca-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow eyebrow--dark eyebrow--ico" data-kompas><svg class="eyebrow__ico" focusable="false" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5" pathLength="1"/><g class="ico-igla"><path d="M15.56 6.92 L14.05 13.43 L8.44 17.08 L9.95 10.57 Z" pathLength="1"/><path d="M15.56 6.92 L14.05 13.43 L9.95 10.57 Z" fill="currentColor" stroke="none"/></g></svg>Doradca Agroserwis</p>
+          <h2 class="h2" id="doradca-title" data-split>Doradca sprzętu</h2>
+        </div>
+        <div class="advisor__lead">
+          <p class="lead">Nie wiesz, który model wybrać? Zacznij od rodzaju sprzętu – a jeśli wolisz porozmawiać, nasz doradca dobierze urządzenie do Twoich potrzeb.</p>
+          <a class="btn btn--dark" href="tel:+48880109005" data-magnet><svg><use href="#i-phone"/></svg> Zadzwoń do doradcy: 880 109 005</a>
+        </div>
+      </div>
+      <div class="advisor__cards" data-advisor>
+        <a class="acard" href="lista.html?kat=126" data-cursor="Wybierz"><span class="acard__ico acard__ico--kosiarka" aria-hidden="true"><svg class="acard__svg" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21.1 37.1 L7.8 13 Q6.9 11.4 5.2 11.4" pathLength="1"/><path d="M16.1 40.75 V40.1 Q16.1 37.1 19.1 37.1 H44.1 C48.9 37.1 52.2 39.8 53 43.8" pathLength="1"/><path d="M26.6 37.1 L27.6 32.1 Q28.1 30.1 30.2 30.1 H35 Q37.1 30.1 37.6 32.1 L38.6 37.1" pathLength="1"/><g class="ico-kolo"><circle cx="23.6" cy="48.1" r="6.5" pathLength="1"/><circle cx="23.6" cy="48.1" r="1.9" pathLength="1"/><path d="M23.6 46.2 L23.6 41.6 M25.41 47.51 L29.78 46.09 M24.72 49.64 L27.42 53.36 M22.48 49.64 L19.78 53.36 M21.79 47.51 L17.42 46.09" pathLength="1"/></g><g class="ico-kolo"><circle cx="43.1" cy="48.1" r="6.5" pathLength="1"/><circle cx="43.1" cy="48.1" r="1.9" pathLength="1"/><path d="M43.1 46.2 L43.1 41.6 M44.91 47.51 L49.28 46.09 M44.22 49.64 L46.92 53.36 M41.98 49.64 L39.28 53.36 M41.29 47.51 L36.92 46.09" pathLength="1"/></g><g class="ico-trawa"><path d="M53.9 54.6 Q54.1 52 53.5 50.2" pathLength="1"/><path d="M56.3 54.6 Q56.1 49.6 57.7 46" pathLength="1"/><path d="M58.7 54.6 Q58.9 52.8 58.6 51.2" pathLength="1"/></g></svg></span><b>Kosiarki</b><span>Powierzchnia, teren i sposób pracy</span><i><svg><use href="#i-arrow"/></svg></i></a>
+        <a class="acard" href="lista.html?kat=127" data-cursor="Wybierz"><span class="acard__ico acard__ico--traktorek" aria-hidden="true"><svg class="acard__svg" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.91 35.06 A15 15 0 0 1 30.99 31.76 L34 35.4 H56.1 Q58.1 35.4 58.1 33.4 V32.4 C58.1 30 56.5 28.8 53.5 28.6 L40 27 V35.4" pathLength="1"/><path d="M11.5 13.9 L13.7 22.7 H25 M19.3 22.7 V26.4" pathLength="1"/><path d="M40 27 L36.5 18.6 M32.81 20.14 L40.19 17.06" pathLength="1"/><g class="ico-kolo"><circle cx="19.5" cy="41.4" r="11" pathLength="1"/><circle cx="19.5" cy="41.4" r="6.2" pathLength="1"/><circle cx="19.5" cy="41.4" r="2.4" pathLength="1"/><path d="M19.5 39 L19.5 35.2 M21.78 40.66 L25.4 39.48 M20.91 43.34 L23.14 46.42 M18.09 43.34 L15.86 46.42 M17.22 40.66 L13.6 39.48" pathLength="1"/></g><g class="ico-kolo"><circle cx="49" cy="45.9" r="6.5" pathLength="1"/><circle cx="49" cy="45.9" r="1.9" pathLength="1"/><path d="M49 44 L49 39.4 M50.81 45.31 L55.18 43.89 M50.12 47.44 L52.82 51.16 M47.88 47.44 L45.18 51.16 M47.19 45.31 L42.82 43.89" pathLength="1"/></g></svg></span><b>Traktorki</b><span>Duże powierzchnie i dodatkowy osprzęt</span><i><svg><use href="#i-arrow"/></svg></i></a>
+        <a class="acard" href="lista.html?kat=107" data-cursor="Wybierz"><span class="acard__ico acard__ico--glebogryzarka" aria-hidden="true"><svg class="acard__svg" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M26.62 40.79 A14.5 14.5 0 0 1 54.98 40.79" pathLength="1"/><path d="M32.3 32.05 V21.8 Q32.3 19.3 34.8 19.3 H46.8 Q49.3 19.3 49.3 21.8 V32.05" pathLength="1"/><path d="M35.3 19.3 V15.8 Q35.3 13.3 37.8 13.3 H43.8 Q46.3 13.3 46.3 15.8 V19.3" pathLength="1"/><path d="M32.3 25.8 L14.8 10.8 H9.3" pathLength="1"/><g class="ico-noze"><circle cx="40.8" cy="43.8" r="2.8" pathLength="1"/><path d="M40.8 41 Q40.8 35.92 46.05 34.71 M43.22 42.4 Q47.62 39.86 51.3 43.8 M43.22 45.2 Q47.62 47.74 46.05 52.89 M40.8 46.6 Q40.8 51.68 35.55 52.89 M38.38 45.2 Q33.98 47.74 30.3 43.8 M38.38 42.4 Q33.98 39.86 35.55 34.71" pathLength="1"/></g><g class="ico-ziemia"><circle cx="22.3" cy="48.3" r="1.8" fill="currentColor" stroke="none"/><circle cx="17.8" cy="42.8" r="1.5" fill="currentColor" stroke="none"/><circle cx="20.3" cy="54.3" r="1.5" fill="currentColor" stroke="none"/><circle cx="26.3" cy="55.3" r="1.3" fill="currentColor" stroke="none"/></g></svg></span><b>Glebogryzarki</b><span>Rodzaj gleby, powierzchnia i orka</span><i><svg><use href="#i-arrow"/></svg></i></a>
+        <a class="acard" href="lista.html?kat=166" data-cursor="Wybierz"><span class="acard__ico acard__ico--myjka" aria-hidden="true"><svg class="acard__svg" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 17.8 H11.6 Q8.6 17.8 8.2 20.8 L5.2 38.8 Q4.9 41.2 7.3 41.2 H9.8 Q11.6 41.2 12 39.4 L15.1 23.8 H20.8 Z" pathLength="1"/><path d="M18.2 23.8 Q19 29.3 16.6 33.3" pathLength="1"/><path d="M20.8 20.8 H41.8" pathLength="1"/><rect x="41.8" y="18.3" width="4.5" height="5" rx="1.2" pathLength="1"/><path d="M8.6 41.2 V43.8 C8.6 50.3 12.8 54.3 19.8 54.3 H31.8" pathLength="1"/><path d="M48.8 19.4 L54.3 14.8 M49.3 20.8 H55.8 M48.8 22.2 L54.3 26.8" pathLength="1"/><g class="ico-krople"><circle cx="57.4" cy="12.2" r="1.5" fill="currentColor" stroke="none"/><circle cx="58.8" cy="18" r="1.3" fill="currentColor" stroke="none"/><circle cx="58.8" cy="23.6" r="1.3" fill="currentColor" stroke="none"/><circle cx="57.4" cy="29.4" r="1.5" fill="currentColor" stroke="none"/></g></svg></span><b>Myjki ciśnieniowe</b><span>Auto, kostka, elewacja i maszyny</span><i><svg><use href="#i-arrow"/></svg></i></a>
+        <a class="acard" href="lista.html?kat=158" data-cursor="Wybierz"><span class="acard__ico acard__ico--odkurzacz" aria-hidden="true"><svg class="acard__svg" focusable="false" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 41.7 V40 Q5 34 11 34 H23 C28.5 34 32 37.5 32 43 V47 Q32 52 27 52 H22.9" pathLength="1"/><path d="M9.5 34 V31.5 Q9.5 28.5 12.5 28.5 H16 Q19 28.5 19 31.5 V34" pathLength="1"/><path d="M26 34.6 C26 20 31.5 11.5 38.5 11.5 L43.5 15 L48.5 49" pathLength="1"/><path d="M40 55 H53 Q55 55 55 53 V52 Q55 49 52 49 H43 Q40 49 40 52 Z" pathLength="1"/><g class="ico-kolo"><circle cx="13" cy="48.5" r="6.5" pathLength="1"/><circle cx="13" cy="48.5" r="1.9" pathLength="1"/><path d="M13 46.6 L13 42 M14.81 47.91 L19.18 46.49 M14.12 50.04 L16.82 53.76 M11.88 50.04 L9.18 53.76 M11.19 47.91 L6.82 46.49" pathLength="1"/></g><g class="ico-kurz"><circle cx="58.6" cy="52.6" r="1.4" fill="currentColor" stroke="none"/><circle cx="58" cy="47.2" r="1.2" fill="currentColor" stroke="none"/><circle cx="59.2" cy="42.2" r="1" fill="currentColor" stroke="none"/></g></svg></span><b>Odkurzacze</b><span>Dom, dywany, tapicerka i pranie</span><i><svg><use href="#i-arrow"/></svg></i></a>
+      </div>
+      <ul class="advisor__badges"><li>Aktualna oferta sklepu</li><li>Aktualne ceny</li><li>Bez rejestracji</li></ul>
+    </div>
+  </section>
+
+  <!-- ============ DLACZEGO + LICZBY ============ -->
+  <section class="why" data-theme="dark" aria-labelledby="why-title">
+    <div class="why__marquee" aria-hidden="true"><div data-scroll-marquee>Sprawdzony sklep i fachowe wsparcie · Sprawdzony sklep i fachowe wsparcie · Sprawdzony sklep i fachowe wsparcie ·</div></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow eyebrow--lime">Sprawdzony sklep i fachowe wsparcie</p>
+        <h2 class="h2" id="why-title" data-split>Dlaczego klienci wybierają Agroserwis Nysa?</h2>
+      </div>
+      <div class="why__cards">
+        <article class="wcard" data-reveal>
+          <svg class="wcard__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 7 11v11c0 10.5 7.2 19.4 17 22 9.8-2.6 17-11.5 17-22V11z"/><path d="m16 24 6 6 11-12"/></svg>
+          <h3>Oficjalny producent marki VENOM</h3>
+          <p>Odpowiadamy za rozwój marki, jakość produktów oraz profesjonalne wsparcie dla klientów.</p>
+        </article>
+        <article class="wcard" data-reveal>
+          <svg class="wcard__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12h24v20H4zM28 18h9l7 7v7H28"/><circle cx="12" cy="35" r="4"/><circle cx="35" cy="35" r="4"/></svg>
+          <h3>Towar w magazynie = błyskawiczna wysyłka</h3>
+          <p>Dostępne produkty kompletujemy bez zbędnej zwłoki, aby jak najszybciej ruszyły w drogę do klienta.</p>
+        </article>
+        <article class="wcard" data-reveal>
+          <svg class="wcard__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M8 42c0-8.8 7.2-16 16-16s16 7.2 16 16"/><path d="m30 36 4 4 8-9"/></svg>
+          <h3>Doświadczenie, które pracuje dla Ciebie</h3>
+          <p>Doradzamy przed zakupem, pomagamy dobrać sprzęt i zapewniamy opiekę także po realizacji zamówienia.</p>
+        </article>
+      </div>
+      <div class="why__links">
+        <a class="btn btn--lime" href="https://agroserwisnysa.pl/pl/i/O-firmie/8" data-magnet>Poznaj nas bliżej <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line" href="https://agroserwisnysa.pl/pl/i/Bezpieczne-zakupy/16" data-magnet>Bezpieczne zakupy</a>
+      </div>
+
+      <div class="stats">
+        <div class="stats__head">
+          <p class="eyebrow eyebrow--lime">Agroserwis w liczbach</p>
+          <h3 class="h3">Doświadczenie, któremu możesz zaufać</h3>
+          <p class="stats__sub">Profesjonalna obsługa</p>
+        </div>
+        <div class="stats__grid">
+          <div class="stat"><div class="odo" data-odo="1000000" data-suffix="+" aria-label="ponad 1 000 000">1 000 000+</div><b>sprzedanych produktów</b><span>Sprzęt wysłany do klientów w całej Polsce</span></div>
+          <div class="stat"><div class="odo" data-odo="30" data-suffix=" lat" aria-label="30 lat">30 lat</div><b>doświadczenia na rynku</b><span>Wiedza budowana przez trzy dekady pracy</span></div>
+          <div class="stat"><div class="odo" data-odo="50" data-suffix="+" aria-label="ponad 50">50+</div><b>pracowników</b><span>Doradcy, magazynierzy, obsługa i serwis</span></div>
+          <div class="stat stat--text"><div class="stat__word">Serwis</div><b>i dostęp do części</b><span>Pomoc również po dokonaniu zakupu</span></div>
+        </div>
+      </div>
+      <div class="help" data-reveal>
+        <div><b>Potrzebujesz pomocy?</b><span>Porozmawiaj z naszym doradcą</span></div>
+        <a class="btn btn--lime btn--big" href="tel:+48880109005" data-magnet><svg><use href="#i-phone"/></svg> +48 880 109 005</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FILMY ============ -->
+  <section class="films" id="filmy" data-theme="dark" data-grow="out" aria-labelledby="filmy-title">
+    <div class="wrap sec-head sec-head--row">
+      <div>
+        <p class="eyebrow eyebrow--lime">Zobacz sprzęt w akcji</p>
+        <h2 class="h2" id="filmy-title" data-split>Filmy z AgroSerwis Nysa</h2>
+      </div>
+      <div class="films__lead">
+        <p class="lead">Krótkie prezentacje produktów, testy sprzętu i materiały z naszego kanału YouTube.</p>
+        <a class="btn btn--line" href="https://www.youtube.com/@AgroSerwisNysa" target="_blank" rel="noopener" data-magnet><svg><use href="#i-yt"/></svg> Odwiedź kanał</a>
+      </div>
+    </div>
+    <div class="flow" data-flow tabindex="0" aria-roledescription="karuzela" aria-label="Filmy YouTube Shorts – strzałki zmieniają film" data-cursor="Przeciągnij">
+      <div class="flow__stage" data-flow-stage>
+        <button class="flow__card" type="button" data-yt="Ankp3VQtTEY"><img src="assets/filmy/Ankp3VQtTEY.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="flow__tag">YouTube Shorts</span><span class="flow__play"><svg><use href="#i-play"/></svg></span><span class="sr-only">Odtwórz film 1</span></button>
+        <button class="flow__card" type="button" data-yt="gxCfPoF2ifE"><img src="assets/filmy/gxCfPoF2ifE.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="flow__tag">YouTube Shorts</span><span class="flow__play"><svg><use href="#i-play"/></svg></span><span class="sr-only">Odtwórz film 2</span></button>
+        <button class="flow__card" type="button" data-yt="DjPKAXNnjnU"><img src="assets/filmy/DjPKAXNnjnU.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="flow__tag">YouTube Shorts</span><span class="flow__play"><svg><use href="#i-play"/></svg></span><span class="sr-only">Odtwórz film 3</span></button>
+        <button class="flow__card" type="button" data-yt="51hmmMA4UxM"><img src="assets/filmy/51hmmMA4UxM.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="flow__tag">YouTube Shorts</span><span class="flow__play"><svg><use href="#i-play"/></svg></span><span class="sr-only">Odtwórz film 4</span></button>
+        <button class="flow__card" type="button" data-yt="En7EQ4ZwRrQ"><img src="assets/filmy/En7EQ4ZwRrQ.jpg" alt="" width="1280" height="720" loading="lazy" draggable="false"><span class="flow__tag">YouTube Shorts</span><span class="flow__play"><svg><use href="#i-play"/></svg></span><span class="sr-only">Odtwórz film 5</span></button>
+      </div>
+    </div>
+    <div class="flow__nav">
+      <button type="button" data-flow-prev aria-label="Poprzedni film" data-magnet><svg><use href="#i-arrow-l"/></svg></button>
+      <span class="flow__count"><b data-flow-index>01</b> / 05</span>
+      <button type="button" data-flow-next aria-label="Następny film" data-magnet><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ============ MARKI ============ -->
+  <section class="brands" id="marki" data-theme="light" aria-labelledby="marki-title">
+    <div class="wrap sec-head sec-head--row">
+      <div>
+        <p class="eyebrow">Autoryzowany sprzedawca</p>
+        <h2 class="h2" id="marki-title" data-split>Poznaj nasze marki premium</h2>
+      </div>
+      <div>
+        <p class="lead">Dwie marki, dwa różne światy i jeden wspólny cel: dostarczać sprzęt, na którym możesz polegać każdego dnia.</p>
+        <ul class="chips"><li>Oryginalne produkty</li><li>Gwarancja i fachowe wsparcie</li></ul>
+      </div>
+    </div>
+    <div class="versus" data-versus style="--pos:50%">
+      <div class="versus__side versus__side--venom">
+        <img class="versus__img" src="assets/marki/venom-kosiarka.webp" alt="Kosiarka VENOM przed niebieskim neonowym znakiem V" width="750" height="750" loading="lazy" draggable="false">
+        <div class="versus__copy">
+          <p class="versus__eyebrow"><span>01</span> Sprzęt dla wymagających</p>
+          <img class="versus__logo" src="assets/logo/venom-biale.png" alt="VENOM" width="746" height="131" loading="lazy">
+          <h3>Moc, która pracuje razem z Tobą.</h3>
+          <p>Profesjonalne urządzenia do ogrodu, lasu i warsztatu. Solidna konstrukcja, wysoka wydajność i sprzęt przygotowany do ciężkiej pracy.</p>
+          <ul class="chips chips--dark"><li>Kosiarki</li><li>Pilarki</li><li>Glebogryzarki</li><li>Myjki</li></ul>
+          <a class="btn btn--venom" href="lista.html?q=venom">Poznaj markę VENOM <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="versus__side versus__side--taia">
+        <img class="versus__img" src="assets/marki/taia-marka.webp" alt="Odkurzacz TAIA na czarnym tle ze złotymi liniami" width="900" height="507" loading="lazy" draggable="false">
+        <div class="versus__copy">
+          <p class="versus__eyebrow"><span>02</span> Technologia dla Twojego domu</p>
+          <img class="versus__logo" src="assets/logo/taia-czarne.png" alt="TAIA" width="461" height="129" loading="lazy">
+          <h3>Nowoczesność zamknięta w dobrym designie.</h3>
+          <p>Praktyczne urządzenia do domu i kuchni, które łączą funkcjonalność, wygodę oraz nowoczesny wygląd.</p>
+          <ul class="chips"><li>Roboty kuchenne</li><li>Frytkownice</li><li>Odkurzacze</li><li>AGD</li></ul>
+          <a class="btn btn--taia" href="lista.html?q=TAIA">Poznaj markę TAIA <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <button class="versus__handle" type="button" role="slider" aria-label="Porównaj marki VENOM i TAIA" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-versus-handle data-cursor="Przesuń">
+        <span><svg><use href="#i-arrow-l"/></svg><svg><use href="#i-arrow"/></svg></span>
+      </button>
+    </div>
+    <ul class="wrap benefits">
+      <li data-reveal><svg><use href="#i-shield"/></svg><b>Oryginalne produkty</b><span>Sprzęt z oficjalnej dystrybucji</span></li>
+      <li data-reveal><svg><use href="#i-chat"/></svg><b>Fachowe doradztwo</b><span>Pomoc przed zakupem i po nim</span></li>
+      <li data-reveal><svg><use href="#i-wrench"/></svg><b>Serwis i części</b><span>Wsparcie przez cały okres użytkowania</span></li>
+      <li data-reveal><svg><use href="#i-truck"/></svg><b>Szybka realizacja</b><span>Sprawna wysyłka dostępnego sprzętu</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq" id="faq" data-theme="light" aria-labelledby="faq-title">
+    <div class="faq__giant" aria-hidden="true" data-giant>Masz pytania?</div>
+    <div class="wrap faq__grid">
+      <div class="faq__intro">
+        <p class="eyebrow">Centrum pomocy</p>
+        <h2 class="h2" id="faq-title">Odpowiadamy konkretnie.</h2>
+        <p class="lead">Najważniejsze informacje dotyczące zakupów, dostawy, płatności, gwarancji, części oraz serwisu.</p>
+        <div class="contact" data-reveal>
+          <p class="contact__eyebrow">Bezpośredni kontakt</p>
+          <b class="contact__title">Nie znalazłeś odpowiedzi?</b>
+          <p>Skontaktuj się z naszym doradcą. Pomożemy przed zakupem, sprawdzimy dostępność produktu lub odpowiemy na pytania dotyczące serwisu.</p>
+          <a class="contact__phone" href="tel:+48880109005" data-magnet><svg><use href="#i-phone"/></svg><span><small>Zadzwoń do nas</small>+48 880 109 005</span></a>
+          <p class="contact__hours">Infolinia dostępna 7 dni w tygodniu · 8:00–21:00</p>
+          <a class="btn btn--line-dark" href="https://agroserwisnysa.pl/pl/contact">Napisz do nas – przejdź do kontaktu <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="faq__list" data-faq>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa1" id="qa1-b"><span class="qa__tag">Dostawa</span><span class="qa__q">Jak szybko realizowane są zamówienia?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa1" role="region" aria-labelledby="qa1-b"><p>Czas realizacji zależy od dostępności konkretnego produktu. Zamówienia na produkty dostępne w magazynie przygotowujemy możliwie najszybciej. Aktualną informację o dostępności i przewidywanym czasie wysyłki znajdziesz na stronie produktu.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa2" id="qa2-b"><span class="qa__tag">Zamówienia</span><span class="qa__q">Czy mogę złożyć zamówienie telefonicznie?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa2" role="region" aria-labelledby="qa2-b"><p>Tak. Skontaktuj się z nami pod numerem +48 880 109 005. Pomożemy dobrać produkt, sprawdzimy jego dostępność i przekażemy informacje potrzebne do złożenia zamówienia.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa3" id="qa3-b"><span class="qa__tag">Części</span><span class="qa__q">Czy sprzedajecie części zamienne?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa3" role="region" aria-labelledby="qa3-b"><p>Pomagamy w doborze części do obsługiwanych przez nas urządzeń. Przy kontakcie przygotuj nazwę producenta, model urządzenia oraz – jeśli jest dostępny – numer seryjny lub oznaczenie potrzebnej części.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa4" id="qa4-b"><span class="qa__tag">Gwarancja</span><span class="qa__q">Jak wygląda gwarancja produktu?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa4" role="region" aria-labelledby="qa4-b"><p>Zakres i długość gwarancji zależą od producenta oraz konkretnego produktu. Szczegółowe warunki znajdziesz w dokumentacji produktu. W razie problemu skontaktuj się z nami – pomożemy wskazać właściwy sposób zgłoszenia.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa5" id="qa5-b"><span class="qa__tag">Doradztwo</span><span class="qa__q">Czy pomagacie dobrać odpowiedni sprzęt?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa5" role="region" aria-labelledby="qa5-b"><p>Tak. Opowiedz nam, do czego potrzebujesz urządzenia, jak często będzie używane oraz jaki masz budżet. Na tej podstawie pomożemy porównać dostępne rozwiązania i dobrać odpowiedni model.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa6" id="qa6-b"><span class="qa__tag">Serwis</span><span class="qa__q">Czy prowadzicie serwis gwarancyjny i pogwarancyjny?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa6" role="region" aria-labelledby="qa6-b"><p>Zapewniamy wsparcie serwisowe oraz pomoc w sprawach gwarancyjnych i pogwarancyjnych dla obsługiwanych urządzeń. Możliwość naprawy i jej zakres zależą od marki, modelu i rodzaju usterki, dlatego przed dostarczeniem sprzętu warto skontaktować się z nami telefonicznie.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa7" id="qa7-b"><span class="qa__tag">Płatności</span><span class="qa__q">Jakie formy płatności są dostępne?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa7" role="region" aria-labelledby="qa7-b"><p>Dostępne formy płatności są prezentowane podczas składania zamówienia. Ich lista może zależeć od wartości koszyka, sposobu dostawy oraz aktualnej konfiguracji sklepu.</p></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="qa8" id="qa8-b"><span class="qa__tag">Zwroty</span><span class="qa__q">Jak mogę zgłosić zwrot lub reklamację?</span><i class="qa__icon" aria-hidden="true"></i></button></h3><div class="qa__a" id="qa8" role="region" aria-labelledby="qa8-b"><p>Skontaktuj się z nami przed wysłaniem produktu. Przekażemy informacje dotyczące dalszych kroków i dokumentów potrzebnych do obsługi zgłoszenia. Szczegółowe zasady znajdziesz również w regulaminie sklepu.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPOŁECZNOŚĆ ============ -->
+  <section class="community" data-theme="light" aria-labelledby="community-title">
+    <div class="wrap">
+      <div class="sec-head sec-head--row">
+        <div>
+          <p class="eyebrow">AgroSerwis Community</p>
+          <h2 class="h2" id="community-title" data-split>AgroSerwis to więcej niż sklep.</h2>
+        </div>
+        <p class="lead">Testujemy sprzęt, pokazujemy nowości, dzielimy się wiedzą i zapraszamy za kulisy naszej codziennej pracy. Dołącz do nas również poza sklepem.</p>
+      </div>
+      <div class="social" data-deck>
+        <article class="scard scard--yt" data-tilt>
+          <div class="scard__top"><span class="scard__num">01</span><svg class="scard__logo"><use href="#i-yt"/></svg></div>
+          <h3>YouTube</h3><p class="scard__sub">Filmy, testy i prezentacje</p>
+          <p>Zobacz sprzęt w praktycznym zastosowaniu. Oglądaj krótkie prezentacje, testy urządzeń, premiery produktów i materiały przygotowane przez AgroSerwis Nysa.</p>
+          <ul class="scard__tags"><li>YouTube Shorts</li><li>Testy sprzętu</li><li>Prezentacje</li><li>Poradniki</li></ul>
+          <a class="scard__cta" href="https://www.youtube.com/@AgroSerwisNysa" target="_blank" rel="noopener">Przejdź do kanału <svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="scard scard--fb" data-tilt>
+          <div class="scard__top"><span class="scard__num">02</span><svg class="scard__logo"><use href="#i-fb"/></svg></div>
+          <h3>Facebook</h3><p class="scard__sub">Aktualności i kontakt</p>
+          <p>Bądź na bieżąco z tym, co dzieje się w AgroSerwis. Obserwuj nowe dostawy, promocje, premiery produktów oraz najważniejsze informacje ze sklepu.</p>
+          <ul class="scard__tags"><li>Aktualności</li><li>Nowe dostawy</li><li>Promocje</li><li>Kontakt</li></ul>
+          <a class="scard__cta" href="https://www.facebook.com/AgroSerwisNysa" target="_blank" rel="noopener">Dołącz do społeczności <svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="scard scard--ig" data-tilt>
+          <div class="scard__top"><span class="scard__num">03</span><svg class="scard__logo"><use href="#i-ig"/></svg></div>
+          <h3>Instagram</h3><p class="scard__sub">Kulisy i codzienność</p>
+          <p>Poznaj AgroSerwis również od zaplecza. Zobacz produkty, realizacje, kulisy pracy, nowości oraz codzienność naszego sklepu i serwisu.</p>
+          <ul class="scard__tags"><li>Kulisy firmy</li><li>Realizacje</li><li>Produkty</li><li>Nowości</li></ul>
+          <a class="scard__cta" href="https://www.instagram.com/agroserwisnysa/" target="_blank" rel="noopener">Zobacz więcej <svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="scard scard--tt" data-tilt>
+          <div class="scard__top"><span class="scard__num">04</span><svg class="scard__logo"><use href="#i-tt"/></svg></div>
+          <h3>TikTok</h3><p class="scard__sub">Krótko, dynamicznie i konkretnie</p>
+          <p>Poznaj AgroSerwis w dynamicznej formie. Obserwuj krótkie testy, prezentacje sprzętu, praktyczne wskazówki, nowości i kulisy AgroSerwis Nysa.</p>
+          <ul class="scard__tags"><li>Krótkie testy</li><li>Szybkie porady</li><li>Nowości</li><li>Kulisy</li></ul>
+          <a class="scard__cta" href="https://www.tiktok.com/@agroserwisnysa" target="_blank" rel="noopener">Obserwuj na TikToku <svg><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+    <div class="bands" aria-hidden="true">
+      <div class="band band--ciemny">
+        <div class="band__track" data-band data-band-dir="1"><span class="band__it"><img src="assets/kategorie/kosiarki.webp" alt="" width="500" height="500" loading="lazy">Kosiarki</span><span class="band__it"><img src="assets/kategorie/traktory-ogrodowe.webp" alt="" width="500" height="500" loading="lazy">Traktory ogrodowe</span><span class="band__it"><img src="assets/kategorie/kosy.webp" alt="" width="500" height="500" loading="lazy">Kosy</span><span class="band__it"><img src="assets/kategorie/pilarki.webp" alt="" width="500" height="500" loading="lazy">Pilarki</span><span class="band__it"><img src="assets/kategorie/myjki.webp" alt="" width="500" height="500" loading="lazy">Myjki</span><span class="band__it"><img src="assets/kategorie/glebogryzarki.webp" alt="" width="500" height="500" loading="lazy">Glebogryzarki</span><span class="band__it"><img src="assets/kategorie/nagrzewnice.webp" alt="" width="500" height="500" loading="lazy">Nagrzewnice</span><span class="band__it"><img src="assets/kategorie/grill.webp" alt="" width="500" height="500" loading="lazy">Grille</span><span class="band__it"><img src="assets/kategorie/kosiarki.webp" alt="" width="500" height="500" loading="lazy">Kosiarki</span><span class="band__it"><img src="assets/kategorie/traktory-ogrodowe.webp" alt="" width="500" height="500" loading="lazy">Traktory ogrodowe</span><span class="band__it"><img src="assets/kategorie/kosy.webp" alt="" width="500" height="500" loading="lazy">Kosy</span><span class="band__it"><img src="assets/kategorie/pilarki.webp" alt="" width="500" height="500" loading="lazy">Pilarki</span><span class="band__it"><img src="assets/kategorie/myjki.webp" alt="" width="500" height="500" loading="lazy">Myjki</span><span class="band__it"><img src="assets/kategorie/glebogryzarki.webp" alt="" width="500" height="500" loading="lazy">Glebogryzarki</span><span class="band__it"><img src="assets/kategorie/nagrzewnice.webp" alt="" width="500" height="500" loading="lazy">Nagrzewnice</span><span class="band__it"><img src="assets/kategorie/grill.webp" alt="" width="500" height="500" loading="lazy">Grille</span></div>
+      </div>
+      <div class="band">
+        <div class="band__track" data-band><span>Testujemy</span><i>✦</i><span>Pokazujemy</span><i>✦</i><span>Doradzamy</span><i>✦</i><span>Dzielimy się wiedzą</span><i>✦</i><span>Testujemy</span><i>✦</i><span>Pokazujemy</span><i>✦</i><span>Doradzamy</span><i>✦</i><span>Dzielimy się wiedzą</span><i>✦</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAŁ ============ -->
+  <section class="final" data-theme="dark" data-grow="in" aria-labelledby="final-title">
+    <div class="final__orbit" aria-hidden="true" data-orbit></div>
+    <div class="final__copy">
+      <p class="eyebrow eyebrow--lime">Do zobaczenia ponownie</p>
+      <h2 class="final__title" id="final-title" data-split>Gotowy na kolejny sezon?</h2>
+      <p class="final__text">Dziękujemy za odwiedzenie AgroSerwis Nysa. Wybierz sprawdzony sprzęt, skorzystaj z fachowej pomocy i zostań z nami również po dokonaniu zakupu.</p>
+      <div class="final__ctas">
+        <a class="btn btn--lime btn--big" href="#kategorie" data-magnet>Wróć do sklepu <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--line btn--big" href="tel:+48880109005" data-magnet><svg><use href="#i-phone"/></svg> Zadzwoń do nas +48 880 109 005</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ STOPKA ============ -->
+<footer class="foot" data-theme="dark">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a class="foot__logo" href="#start" aria-label="Agroserwis Nysa – na górę strony"><img src="assets/logo/agroserwis.png" alt="Agroserwis Nysa" width="1367" height="300" loading="lazy"></a>
+      <p>Profesjonalny sklep ze sprzętem do domu, ogrodu i warsztatu. Pomagamy dobrać odpowiednie urządzenia, zapewniamy dostęp do części oraz wsparcie po zakupie.</p>
+      <ul class="chips chips--dark"><li>Oryginalne produkty</li><li>Serwis i części</li></ul>
+      <div class="foot__social">
+        <a href="https://www.youtube.com/@AgroSerwisNysa" aria-label="YouTube" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg></a>
+        <a href="https://www.facebook.com/AgroSerwisNysa" aria-label="Facebook" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg></a>
+        <a href="https://www.instagram.com/agroserwisnysa/" aria-label="Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.tiktok.com/@agroserwisnysa" aria-label="TikTok" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg></a>
+      </div>
+    </div>
+    <nav class="foot__col" aria-label="Najważniejsze strony">
+      <h3>Najważniejsze strony</h3>
+      <a href="#start">Strona główna</a>
+      <a href="https://agroserwisnysa.pl/pl/i/O-firmie/8">O firmie</a>
+      <a href="https://agroserwisnysa.pl/pl/contact">Kontakt</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Bezpieczne-zakupy/16">Bezpieczne zakupy</a>
+      <a href="https://agroserwisnysa.pl/pl/basket">Twój koszyk</a>
+    </nav>
+    <nav class="foot__col" aria-label="Poznaj ofertę">
+      <h3>Poznaj ofertę</h3>
+      <a href="lista.html?q=venom">Produkty VENOM</a>
+      <a href="lista.html?q=TAIA">Marka TAIA</a>
+      <a href="https://www.youtube.com/@AgroSerwisNysa" target="_blank" rel="noopener">Testy i filmy</a>
+      <a href="https://www.facebook.com/AgroSerwisNysa" target="_blank" rel="noopener">Aktualności</a>
+      <a href="https://www.instagram.com/agroserwisnysa/" target="_blank" rel="noopener">Kulisy AgroSerwis</a>
+      <a href="https://www.tiktok.com/@agroserwisnysa" target="_blank" rel="noopener">TikTok AgroSerwis</a>
+    </nav>
+    <nav class="foot__col" aria-label="Ważne dokumenty">
+      <h3>Ważne dokumenty</h3>
+      <a href="https://agroserwisnysa.pl/pl/i/Polityka-prywatnosci/11">Polityka prywatności</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Regulamin-sklepu-internetowego/3">Regulamin sklepu internetowego</a>
+      <a href="https://agroserwisnysa.pl/przedluzona-gwarancja-easyprotect">Przedłużona gwarancja 60 miesięcy</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Promocyjny-pakiet-obslugi-posprzedazowej/5">Promocyjny pakiet obsługi posprzedażowej</a>
+    </nav>
+    <nav class="foot__col" aria-label="Zakupy i obsługa">
+      <h3>Zakupy i obsługa</h3>
+      <a href="https://agroserwisnysa.pl/pl/i/Metody-platnosci/10">Metody płatności</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Czas-i-koszty-dostawy/4">Czas i koszty dostawy</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Zwroty-i-reklamacje/7">Zwroty i reklamacje</a>
+      <a href="https://agroserwisnysa.pl/pl/i/Kontakt-i-dane-firmy/9">Kontakt i dane firmy</a>
+      <a href="https://agroserwisnysa.pl/pl/panel">Ustawienia konta</a>
+    </nav>
+    <div class="foot__contact">
+      <h3>Jesteśmy do Twojej dyspozycji</h3>
+      <a class="foot__phone" href="tel:+48880109005">+48 880 109 005</a>
+      <p>Infolinia 7 dni w tygodniu · 8:00–21:00</p>
+      <a class="btn btn--line" href="https://agroserwisnysa.pl/pl/contact">Napisz do nas <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="foot__giant" aria-hidden="true">AGROSERWIS</div>
+  <div class="wrap foot__bottom">
+    <p>© 2026 AgroSerwis Nysa. Wszelkie prawa zastrzeżone.</p>
+    <p class="foot__updated" data-updated></p>
+    <button class="foot__top" type="button" data-to-top data-magnet>Wróć na górę <svg><use href="#i-arrow"/></svg></button>
+  </div>
+</footer>
+
+<!-- MODAL FILMU -->
+<div class="modal" data-modal hidden role="dialog" aria-modal="true" aria-label="Film YouTube">
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__box">
+    <button class="modal__close" type="button" data-modal-close aria-label="Zamknij film"><svg><use href="#i-close"/></svg></button>
+    <div class="modal__frame" data-modal-frame></div>
+    <a class="modal__alt" data-modal-alt href="https://www.youtube.com/@AgroSerwisNysa" target="_blank" rel="noopener">Nie odtwarza się? Otwórz na YouTube <svg><use href="#i-arrow"/></svg></a>
+  </div>
+</div>
+
+<a class="fab" href="tel:+48880109005" aria-label="Zadzwoń: 880 109 005"><svg><use href="#i-phone"/></svg><span>Zadzwoń</span></a>
+
+</body>
+</html>
